@@ -1,0 +1,628 @@
+/* ==========================================================================
+   우산장학회 (woosanschol.imweb.me) Custom Design System - style.css
+   ==========================================================================
+   목적:
+     아임웹(Imweb) 기본 레이아웃(.doz_sys, Bootstrap 기반 그리드, 위젯 스타일)과
+     충돌하지 않고 우산장학회 브랜드 톤(딥 포레스트 그린·웜 베이지·차콜)으로
+     메인 페이지 및 추후 커스텀 섹션을 고도화하는 방어적 CSS 파일입니다.
+
+   방어적 CSS 작성 규칙 (Defensive CSS Rules):
+     1. 네임스페이스 접두사(Prefix) 필수: `.iw-*` 클래스, `--iw-*` 변수 사용
+     2. 전역 태그 셀렉터 및 전역 리셋 금지 (`.iw-scope` 내부 또는 특정 섹션/위젯 ID로 한정)
+     3. `!important`는 아임웹 인라인 스타일·코어 위젯 스타일을 덮어쓸 때만 예외적으로 사용하고
+        반드시 `/* [override] 사유 */` 주석을 남김
+     4. z-index는 아임웹 헤더/모달(999~9999)과 충돌하지 않도록 `1~99` 범위 유지
+
+   목차 (Table of Contents):
+     00. Design Tokens (우산장학회 브랜드 팔레트 & 타이포)
+     01. Scoped Safe Reset (.iw-scope)
+     02. Typography & Layout Helpers (.iw-scope)
+     03. Custom Components (.iw-*)
+     04. Imweb Native Overrides — 우산장학회 메인 페이지 고도화
+         4-1. 헤더 & 모바일 네비게이션
+         4-2. 히어로 섹션 (#s20261102fc82371caca53)
+         4-3. 섹션 2: 우리가 함께 펼치는 그늘 (#s202611059b0117ca02191)
+         4-4. 섹션 3: 우산(右山) 윤현진 (#s20261104b68645452c570)
+         4-5. 섹션 4: 3대 사업 카드 (#s202611024bad952154152)
+     05. Utility Classes
+     06. Responsive Media Queries (Imweb Breakpoints: 991px, 767px)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   00. Design Tokens (우산장학회 브랜드 팔레트)
+   ========================================================================== */
+:root {
+  /* Brand Colors — Deep Forest Green & Warm Heritage Gold */
+  --iw-color-primary: #233d32;
+  --iw-color-primary-hover: #182b23;
+  --iw-color-accent: #b58938;
+  --iw-color-accent-light: #f5c37a;
+  --iw-color-accent-soft: #f6f1e7;
+
+  /* Neutral Colors */
+  --iw-color-bg: #ffffff;
+  --iw-color-surface: #faf9f5;
+  --iw-color-surface-dark: rgba(24, 34, 30, 0.84);
+  --iw-color-border: #e5e2da;
+  --iw-color-text: #1c2420;
+  --iw-color-text-muted: #5a6560;
+
+  /* Typography */
+  --iw-font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --iw-leading-tight: 1.35;
+  --iw-leading-base: 1.75;
+
+  /* Spacing Scale */
+  --iw-space-xs: 4px;
+  --iw-space-sm: 8px;
+  --iw-space-md: 16px;
+  --iw-space-lg: 24px;
+  --iw-space-xl: 40px;
+  --iw-space-2xl: 64px;
+
+  /* Border Radius */
+  --iw-radius-sm: 8px;
+  --iw-radius-md: 14px;
+  --iw-radius-lg: 20px;
+  --iw-radius-full: 9999px;
+
+  /* Elevation / Shadow */
+  --iw-shadow-sm: 0 2px 10px rgba(24, 34, 30, 0.06);
+  --iw-shadow-md: 0 12px 32px rgba(24, 34, 30, 0.1);
+  --iw-shadow-dark: 0 14px 36px rgba(0, 0, 0, 0.24);
+
+  /* Motion */
+  --iw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --iw-duration-fast: 200ms;
+  --iw-duration-base: 360ms;
+
+  /* Z-Index Scale (아임웹 헤더/모달 999~9999 이하 안전 대역) */
+  --iw-z-base: 1;
+  --iw-z-sticky: 20;
+  --iw-z-floating: 50;
+}
+
+
+/* ==========================================================================
+   01. Scoped Safe Reset (.iw-scope)
+   --------------------------------------------------------------------------
+   신규 코드 위젯 최상단에 `.iw-scope`를 부여하면 내부에만 안전하게 적용됩니다.
+   ========================================================================== */
+.iw-scope {
+  font-family: var(--iw-font-sans);
+  color: var(--iw-color-text);
+  line-height: var(--iw-leading-base);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.iw-scope,
+.iw-scope *,
+.iw-scope *::before,
+.iw-scope *::after {
+  box-sizing: border-box;
+}
+
+.iw-scope img,
+.iw-scope picture,
+.iw-scope svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.iw-scope a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.iw-scope ul,
+.iw-scope ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ==========================================================================
+   02. Typography & Layout Helpers (.iw-scope)
+   ========================================================================== */
+.iw-scope .iw-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--iw-space-lg);
+}
+
+.iw-scope .iw-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--iw-space-sm);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--iw-color-accent);
+}
+
+.iw-scope .iw-heading {
+  margin: 0 0 var(--iw-space-md);
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: var(--iw-leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--iw-color-text);
+}
+
+.iw-scope .iw-subtext {
+  margin: 0;
+  font-size: 16px;
+  color: var(--iw-color-text-muted);
+}
+
+.iw-scope .iw-grid {
+  display: grid;
+  gap: var(--iw-space-lg);
+}
+
+.iw-scope .iw-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.iw-scope .iw-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ==========================================================================
+   03. Custom Components (.iw-*)
+   ========================================================================== */
+.iw-scope .iw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--iw-space-sm);
+  padding: 13px 26px;
+  border: 1px solid transparent;
+  border-radius: var(--iw-radius-full);
+  background-color: var(--iw-color-primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease),
+    box-shadow var(--iw-duration-fast) var(--iw-ease);
+}
+
+.iw-scope .iw-btn:hover {
+  background-color: var(--iw-color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--iw-shadow-sm);
+}
+
+.iw-scope .iw-btn--outline {
+  border-color: var(--iw-color-border);
+  background-color: transparent;
+  color: var(--iw-color-text);
+}
+
+.iw-scope .iw-btn--outline:hover {
+  border-color: var(--iw-color-primary);
+  background-color: var(--iw-color-surface);
+}
+
+.iw-scope .iw-card {
+  padding: var(--iw-space-lg);
+  border: 1px solid var(--iw-color-border);
+  border-radius: var(--iw-radius-md);
+  background-color: var(--iw-color-bg);
+  box-shadow: var(--iw-shadow-sm);
+  transition:
+    transform var(--iw-duration-base) var(--iw-ease),
+    box-shadow var(--iw-duration-base) var(--iw-ease);
+}
+
+.iw-scope .iw-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--iw-shadow-md);
+}
+
+/* Scroll Reveal (script.js 연동 — 커스텀 및 메인 섹션 공용) */
+[data-iw-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--iw-duration-base) var(--iw-ease),
+    transform var(--iw-duration-base) var(--iw-ease);
+}
+
+[data-iw-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   04. Imweb Native Overrides — 우산장학회 메인 페이지 고도화
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   4-1. 헤더 & 모바일 네비게이션
+   -------------------------------------------------------------------------- */
+/* 쇼핑몰 템플릿 잔재인 '+1,000 P' 적립금 툴팁 숨김 */
+#doz_header_wrap .login_btn_item .tooltip,
+#w20261102fc0492b8dfdf8 .tooltip {
+  display: none !important; /* [override] 장학회 성격에 맞지 않는 포인트 배지 숨김 */
+}
+
+/* 스크롤 시 고정 헤더에 부드러운 그림자 부여 */
+body.iw-is-scrolled #doz_header_wrap {
+  box-shadow: var(--iw-shadow-sm);
+  transition: box-shadow var(--iw-duration-fast) var(--iw-ease);
+}
+
+/* 모바일 서브 네비게이션: 빨간 활성 밑줄(#ff5a5f)을 브랜드 딥그린으로 통일 */
+#mobile_carousel_menu .mobile_carousel_nav .st05 .active,
+.scroll-to-fixed-fixed #mobile_carousel_menu .mobile_carousel_nav .st05 .active,
+#mobile_carousel_menu_0 > .nav-item.active {
+  border-bottom: 2px solid var(--iw-color-primary) !important; /* [override] 기본 빨간 밑줄을 브랜드 딥그린으로 교체 */
+}
+
+#mobile_carousel_menu_0 > .nav-item.active > a {
+  color: var(--iw-color-primary) !important; /* [override] 활성 탭 텍스트 컬러 통일 */
+  font-weight: 700;
+}
+
+/* 모바일 서브 네비게이션 5개 항목이 한 화면에 깔끔하게 보이도록 간격 최적화 */
+#mobile_carousel_menu_0 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#mobile_carousel_menu_0 > .nav-item {
+  padding: 6px 8px !important; /* [override] 5번째 메뉴(후원 안내) 우측 잘림 방지 */
+  flex-shrink: 0;
+}
+
+#mobile_carousel_menu_0 > .nav-item > a {
+  font-size: 13.5px !important; /* [override] 모바일 5개 메뉴 균형 맞춤 */
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   4-2. 히어로 섹션 (#s20261102fc82371caca53)
+   -------------------------------------------------------------------------- */
+/* 배경 딤(overlay) 보강으로 흰색 제목 및 CTA 버튼 시인성 확보 */
+#s20261102fc82371caca53 .visual_section .owl-theme .item .op {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 28, 23, 0.42) 0%,
+    rgba(16, 28, 23, 0.28) 50%,
+    rgba(16, 28, 23, 0.5) 100%
+  ) !important; /* [override] 밝은 배경 위 텍스트·버튼 대비 강화 */
+}
+
+/* 히어로 제목 미세 음영으로 가독성 보강 */
+#s20261102fc82371caca53 .text-wrap h2 {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+  letter-spacing: -0.02em;
+}
+
+/* 히어로 CTA 버튼 ('장학사업 안내 보기') — 반투명 딥그린 필 버튼 */
+#s20261102fc82371caca53 a.btn.btn-lg {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 15px 32px !important; /* [override] 아임웹 기본 버튼 패딩 보강 */
+  border: 1px solid rgba(255, 255, 255, 0.72) !important; /* [override] 외곽선 정돈 */
+  border-radius: var(--iw-radius-full) !important; /* [override] 필(pill) 형태 적용 */
+  background-color: rgba(35, 61, 50, 0.74) !important; /* [override] 밝은 배경 위 시인성 확보 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    border-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease),
+    box-shadow var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s20261102fc82371caca53 a.btn.btn-lg::after {
+  content: '→';
+  font-size: 1em;
+  transition: transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s20261102fc82371caca53 a.btn.btn-lg:hover {
+  background-color: var(--iw-color-primary) !important; /* [override] 호버 시 딥그린 솔리드 전환 */
+  border-color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+#s20261102fc82371caca53 a.btn.btn-lg:hover::after {
+  transform: translateX(4px);
+}
+
+
+/* --------------------------------------------------------------------------
+   4-3. 섹션 2: 우리가 함께 펼치는 그늘 (#s202611059b0117ca02191)
+   -------------------------------------------------------------------------- */
+/* 연두 반투명(#CDEB6C80)을 차분한 웜 아이보리 글래스 카드로 정돈 */
+#text_w202611051c7462da5235e {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: 36px 32px !important; /* [override] 카드 내부 여백 균형 */
+  border-radius: var(--iw-radius-md);
+  overflow: hidden;
+  box-shadow: var(--iw-shadow-md);
+}
+
+#text_w202611051c7462da5235e .text_bg_color {
+  background-color: rgba(250, 249, 245, 0.9) !important; /* [override] #CDEB6C80 대신 가독성 높은 웜 아이보리 적용 */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(35, 61, 50, 0.14);
+  border-radius: var(--iw-radius-md);
+}
+
+#text_w202611051c7462da5235e h3 {
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+#text_w202611051c7462da5235e hr {
+  border-top: 1px solid rgba(35, 61, 50, 0.2) !important; /* [override] 구분선 톤 통일 */
+  margin: 16px 0 20px;
+}
+
+#text_w202611051c7462da5235e p {
+  line-height: 1.8 !important; /* [override] 장문 줄간격 통일 */
+}
+
+#text_w202611051c7462da5235e p span {
+  color: var(--iw-color-text) !important; /* [override] 순수 #000 대신 부드러운 딥 차콜 적용 */
+}
+
+
+/* --------------------------------------------------------------------------
+   4-4. 섹션 3: 우산(右山) 윤현진 추모 (#s20261104b68645452c570)
+   -------------------------------------------------------------------------- */
+#text_w20261104f47a0b5d22a02 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: 36px 32px !important; /* [override] 다크 카드 내부 여백 보강 */
+  border-radius: var(--iw-radius-md);
+  overflow: hidden;
+  box-shadow: var(--iw-shadow-dark);
+}
+
+#text_w20261104f47a0b5d22a02 .text_bg_color {
+  background-color: var(--iw-color-surface-dark) !important; /* [override] 회색(#45454599)을 딥 포레스트 차콜로 정돈 */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--iw-radius-md);
+}
+
+/* 제목 및 '우산(右山)' 강조 컬러: 저대비 주황(#FF7C01) → 고대비 웜 골드(#F5C37A) */
+#text_w20261104f47a0b5d22a02 h6 span,
+#text_w20261104f47a0b5d22a02 p span[style*='255, 124, 1'] {
+  color: var(--iw-color-accent-light) !important; /* [override] WCAG AA 이상 명도 대비 확보 */
+  letter-spacing: -0.02em !important;
+}
+
+/* 과도한 자간(letter-spacing: 3px) 완화 및 한글 가독성 개선 */
+#text_w20261104f47a0b5d22a02 p,
+#text_w20261104f47a0b5d22a02 blockquote,
+#text_w20261104f47a0b5d22a02 blockquote p {
+  line-height: 1.75 !important;
+}
+
+#text_w20261104f47a0b5d22a02 p span,
+#text_w20261104f47a0b5d22a02 blockquote span {
+  letter-spacing: -0.01em !important; /* [override] 인라인 letter-spacing: 3px 완화 */
+  font-size: 20px !important; /* [override] 데스크톱 장문 가독성 최적화 */
+}
+
+/* 인물 초상화 프레임 정돈 */
+#w20261104fd981dd5bf73d ._img_box.img_wrap._image_widget_lightbox {
+  border-radius: var(--iw-radius-md);
+  overflow: hidden;
+}
+
+#img_w20261104fd981dd5bf73d.org_image {
+  border-radius: var(--iw-radius-md);
+  box-shadow: var(--iw-shadow-dark);
+}
+
+
+/* --------------------------------------------------------------------------
+   4-5. 섹션 4: 3대 사업 카드 (#s202611024bad952154152)
+   -------------------------------------------------------------------------- */
+#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4 {
+  transition: transform var(--iw-duration-base) var(--iw-ease);
+}
+
+#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4:hover {
+  transform: translateY(-6px);
+}
+
+/* 3개 카드 이미지 영역: 둥근 모서리 + 호버 줌 */
+#w20261102384ae7f22a4d6 ._img_box,
+#w20261102f87c59b3da0e1 ._img_box,
+#w20261102e711b9e1a02da ._img_box {
+  border-radius: var(--iw-radius-md) var(--iw-radius-md) 0 0;
+  overflow: hidden;
+}
+
+#img_w20261102384ae7f22a4d6.org_image,
+#img_w20261102f87c59b3da0e1.org_image,
+#img_w20261102e711b9e1a02da.org_image {
+  transition: transform 500ms var(--iw-ease);
+}
+
+#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4:hover .org_image {
+  transform: scale(1.05);
+}
+
+/* 3개 카드 텍스트 영역: 화이트 카드 표면 + 클릭 유도('자세히 보기 →') */
+#text_w202611029e2cf937edc3c,
+#text_w20261102946d510ebcb88,
+#text_w2026110246293ae1255cc {
+  background-color: var(--iw-color-bg);
+  padding: 20px 20px 22px !important; /* [override] 카드 하단 여백 정돈 */
+  border: 1px solid var(--iw-color-border);
+  border-top: none;
+  border-radius: 0 0 var(--iw-radius-md) var(--iw-radius-md);
+  box-shadow: var(--iw-shadow-sm);
+  transition: box-shadow var(--iw-duration-base) var(--iw-ease);
+}
+
+#s202611024bad952154152
+  .inside
+  > .doz_row:nth-of-type(3)
+  > .col-dz.col-dz-4:hover
+  .widget_text_wrap {
+  box-shadow: var(--iw-shadow-md);
+}
+
+#text_w202611029e2cf937edc3c p strong,
+#text_w20261102946d510ebcb88 p strong,
+#text_w2026110246293ae1255cc p strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--iw-color-primary);
+}
+
+#text_w202611029e2cf937edc3c a:last-of-type::after,
+#text_w20261102946d510ebcb88 a:last-of-type::after,
+#text_w2026110246293ae1255cc a:last-of-type::after {
+  content: '자세히 보기 →';
+  display: block;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--iw-color-primary);
+  transition: transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4:hover a::after {
+  transform: translateX(4px);
+}
+
+
+/* ==========================================================================
+   05. Utility Classes
+   ========================================================================== */
+.iw-scope .iw-text-center {
+  text-align: center;
+}
+
+.iw-scope .iw-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ==========================================================================
+   06. Responsive Media Queries (Imweb Breakpoints: 991px, 767px)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .iw-scope .iw-container {
+    padding-inline: var(--iw-space-md);
+  }
+
+  .iw-scope .iw-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 섹션 2 모바일: 데스크톱용 빈 14줄 여백 컬럼 숨김 (약 400px 빈 공간 제거) */
+  #w202611058e5f49cc7c307 {
+    display: none !important; /* [override] 모바일 상단 과다 공백 제거 */
+  }
+
+  /* 섹션 2 모바일: 우측 정렬 → 좌측 정렬 전환 및 폰트 크기 보정 */
+  #text_w202611051c7462da5235e {
+    padding: 26px 20px !important;
+  }
+
+  #text_w202611051c7462da5235e h3,
+  #text_w202611051c7462da5235e p {
+    text-align: left !important; /* [override] 모바일 가독성 개선 */
+  }
+
+  #text_w202611051c7462da5235e p span[style*='font-size'] {
+    font-size: 15.5px !important; /* [override] 모바일 본문 크기 최적화 */
+  }
+
+  /* 섹션 3 모바일: 초상화 컨테이너 고정 높이(650px) 해제로 하단 219px 빈 공간 제거 */
+  #text_w20261104f47a0b5d22a02 {
+    padding: 26px 20px !important;
+    margin-bottom: 20px;
+  }
+
+  #text_w20261104f47a0b5d22a02 p span,
+  #text_w20261104f47a0b5d22a02 blockquote span {
+    font-size: 16px !important; /* [override] 모바일 추모 문구 크기 최적화 */
+  }
+
+  #w20261104fd981dd5bf73d ._img_box.img_wrap._image_widget_lightbox {
+    height: auto !important; /* [override] 인라인 height: 650px 해제 */
+  }
+
+  #img_w20261104fd981dd5bf73d.org_image {
+    width: 100% !important;
+    height: auto !important; /* [override] 인라인 height: 650px 해제 */
+  }
+
+  /* 섹션 4 모바일: 카드 간 수직 간격 확보 */
+  #s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4 {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .iw-scope .iw-grid--2,
+  .iw-scope .iw-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .iw-scope .iw-card {
+    padding: var(--iw-space-md);
+  }
+
+  #s20261102fc82371caca53 a.btn.btn-lg {
+    padding: 12px 24px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* 접근성: OS에서 모션 축소를 선호하는 사용자 보호 */
+@media (prefers-reduced-motion: reduce) {
+  [data-iw-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
