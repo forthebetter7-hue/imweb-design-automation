@@ -26,15 +26,15 @@
      ------------------------------------------------------------------------ */
   const CONFIG = {
     scrollHeaderThreshold: 40,
-    revealRootMargin: '0px 0px -8% 0px',
-    revealThreshold: 0.12,
+    revealRootMargin: '0px 0px 120px 0px',
+    revealThreshold: 0.01,
     smoothAnchorSelector: '.iw-scope a[href^="#"][data-iw-smooth]',
     // 메인 페이지에서 부드럽게 등장시킬 주요 콘텐츠 블록
     autoRevealTargets: [
       '#text_w202611051c7462da5235e',
       '#text_w20261104f47a0b5d22a02',
       '#w20261104fd981dd5bf73d',
-      '#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4',
+      '#s202611024bad952154152 .col-dz.col-dz-4',
     ],
   };
 

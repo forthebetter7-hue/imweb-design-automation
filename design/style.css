@@ -259,10 +259,16 @@
   display: none !important; /* [override] 장학회 성격에 맞지 않는 포인트 배지 숨김 */
 }
 
-/* 스크롤 시 고정 헤더에 부드러운 그림자 부여 */
+/* 스크롤 시 고정 헤더에 부드러운 그림자 및 가독성 높은 배경 부여 */
 body.iw-is-scrolled #doz_header_wrap {
   box-shadow: var(--iw-shadow-sm);
   transition: box-shadow var(--iw-duration-fast) var(--iw-ease);
+}
+
+body.iw-is-scrolled #s202611029b88e86987ff3 {
+  background-color: rgba(255, 255, 255, 0.96) !important; /* [override] 섹션 2~3 스크롤 중 헤더 가독성 확보 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* 모바일 서브 네비게이션: 빨간 활성 밑줄(#ff5a5f)을 브랜드 딥그린으로 통일 */
@@ -316,6 +322,7 @@ body.iw-is-scrolled #doz_header_wrap {
 }
 
 /* 히어로 CTA 버튼 ('장학사업 안내 보기') — 반투명 딥그린 필 버튼 */
+#doz_body #s20261102fc82371caca53 .text-wrap a.btn.btn-lg,
 #s20261102fc82371caca53 a.btn.btn-lg {
   display: inline-flex !important;
   align-items: center;
@@ -324,7 +331,7 @@ body.iw-is-scrolled #doz_header_wrap {
   margin-top: 12px;
   padding: 15px 32px !important; /* [override] 아임웹 기본 버튼 패딩 보강 */
   border: 1px solid rgba(255, 255, 255, 0.72) !important; /* [override] 외곽선 정돈 */
-  border-radius: var(--iw-radius-full) !important; /* [override] 필(pill) 형태 적용 */
+  border-radius: 9999px !important; /* [override] 필(pill) 형태 강제 적용 */
   background-color: rgba(35, 61, 50, 0.74) !important; /* [override] 밝은 배경 위 시인성 확보 */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -361,9 +368,13 @@ body.iw-is-scrolled #doz_header_wrap {
    4-3. 섹션 2: 우리가 함께 펼치는 그늘 (#s202611059b0117ca02191)
    -------------------------------------------------------------------------- */
 /* 연두 반투명(#CDEB6C80)을 차분한 웜 아이보리 글래스 카드로 정돈 */
+#text_w202611051c7462da5235e,
+#text_w202611051c7462da5235e * {
+  word-break: keep-all !important; /* [override] 모바일 한글 단어 중간 끊김 방지 */
+  overflow-wrap: break-word !important;
+}
+
 #text_w202611051c7462da5235e {
-  word-break: keep-all;
-  overflow-wrap: break-word;
   padding: 36px 32px !important; /* [override] 카드 내부 여백 균형 */
   border-radius: var(--iw-radius-md);
   overflow: hidden;
@@ -400,9 +411,13 @@ body.iw-is-scrolled #doz_header_wrap {
 /* --------------------------------------------------------------------------
    4-4. 섹션 3: 우산(右山) 윤현진 추모 (#s20261104b68645452c570)
    -------------------------------------------------------------------------- */
+#text_w20261104f47a0b5d22a02,
+#text_w20261104f47a0b5d22a02 * {
+  word-break: keep-all !important; /* [override] 모바일 한글 단어 중간 끊김 방지 */
+  overflow-wrap: break-word !important;
+}
+
 #text_w20261104f47a0b5d22a02 {
-  word-break: keep-all;
-  overflow-wrap: break-word;
   padding: 36px 32px !important; /* [override] 다크 카드 내부 여백 보강 */
   border-radius: var(--iw-radius-md);
   overflow: hidden;
@@ -410,10 +425,10 @@ body.iw-is-scrolled #doz_header_wrap {
 }
 
 #text_w20261104f47a0b5d22a02 .text_bg_color {
-  background-color: var(--iw-color-surface-dark) !important; /* [override] 회색(#45454599)을 딥 포레스트 차콜로 정돈 */
+  background-color: rgba(20, 30, 26, 0.9) !important; /* [override] 밝은 안개 배경 위 명도 대비 강화 */
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--iw-radius-md);
 }
 
@@ -452,20 +467,23 @@ body.iw-is-scrolled #doz_header_wrap {
 /* --------------------------------------------------------------------------
    4-5. 섹션 4: 3대 사업 카드 (#s202611024bad952154152)
    -------------------------------------------------------------------------- */
-#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4 {
+#s202611024bad952154152 .col-dz.col-dz-4 {
   transition: transform var(--iw-duration-base) var(--iw-ease);
 }
 
-#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4:hover {
+#s202611024bad952154152 .col-dz.col-dz-4:hover {
   transform: translateY(-6px);
 }
 
 /* 3개 카드 이미지 영역: 둥근 모서리 + 호버 줌 */
+#w20261102384ae7f22a4d6,
+#w20261102f87c59b3da0e1,
+#w20261102e711b9e1a02da,
 #w20261102384ae7f22a4d6 ._img_box,
 #w20261102f87c59b3da0e1 ._img_box,
 #w20261102e711b9e1a02da ._img_box {
-  border-radius: var(--iw-radius-md) var(--iw-radius-md) 0 0;
-  overflow: hidden;
+  border-radius: 14px 14px 0 0 !important; /* [override] 카드 상단 둥근 모서리 */
+  overflow: hidden !important;
 }
 
 #img_w20261102384ae7f22a4d6.org_image,
@@ -474,7 +492,7 @@ body.iw-is-scrolled #doz_header_wrap {
   transition: transform 500ms var(--iw-ease);
 }
 
-#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4:hover .org_image {
+#s202611024bad952154152 .col-dz.col-dz-4:hover .org_image {
   transform: scale(1.05);
 }
 
@@ -482,20 +500,16 @@ body.iw-is-scrolled #doz_header_wrap {
 #text_w202611029e2cf937edc3c,
 #text_w20261102946d510ebcb88,
 #text_w2026110246293ae1255cc {
-  background-color: var(--iw-color-bg);
+  background-color: #ffffff !important; /* [override] 화이트 카드 표면 적용 */
   padding: 20px 20px 22px !important; /* [override] 카드 하단 여백 정돈 */
-  border: 1px solid var(--iw-color-border);
-  border-top: none;
-  border-radius: 0 0 var(--iw-radius-md) var(--iw-radius-md);
+  border: 1px solid var(--iw-color-border) !important;
+  border-top: none !important;
+  border-radius: 0 0 14px 14px !important; /* [override] 카드 하단 둥근 모서리 */
   box-shadow: var(--iw-shadow-sm);
   transition: box-shadow var(--iw-duration-base) var(--iw-ease);
 }
 
-#s202611024bad952154152
-  .inside
-  > .doz_row:nth-of-type(3)
-  > .col-dz.col-dz-4:hover
-  .widget_text_wrap {
+#s202611024bad952154152 .col-dz.col-dz-4:hover .widget_text_wrap {
   box-shadow: var(--iw-shadow-md);
 }
 
@@ -508,19 +522,20 @@ body.iw-is-scrolled #doz_header_wrap {
   color: var(--iw-color-primary);
 }
 
-#text_w202611029e2cf937edc3c a:last-of-type::after,
-#text_w20261102946d510ebcb88 a:last-of-type::after,
-#text_w2026110246293ae1255cc a:last-of-type::after {
+#text_w202611029e2cf937edc3c::after,
+#text_w20261102946d510ebcb88::after,
+#text_w2026110246293ae1255cc::after {
   content: '자세히 보기 →';
   display: block;
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--iw-color-primary);
+  pointer-events: none;
   transition: transform var(--iw-duration-fast) var(--iw-ease);
 }
 
-#s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4:hover a::after {
+#s202611024bad952154152 .col-dz.col-dz-4:hover .widget_text_wrap::after {
   transform: translateX(4px);
 }
 
@@ -582,6 +597,10 @@ body.iw-is-scrolled #doz_header_wrap {
     margin-bottom: 20px;
   }
 
+  #text_w20261104f47a0b5d22a02 .text_bg_color {
+    background-color: rgba(18, 28, 24, 0.94) !important; /* [override] 모바일 밝은 배경 위 높은 가독성 확보 */
+  }
+
   #text_w20261104f47a0b5d22a02 p span,
   #text_w20261104f47a0b5d22a02 blockquote span {
     font-size: 16px !important; /* [override] 모바일 추모 문구 크기 최적화 */
@@ -597,7 +616,7 @@ body.iw-is-scrolled #doz_header_wrap {
   }
 
   /* 섹션 4 모바일: 카드 간 수직 간격 확보 */
-  #s202611024bad952154152 .inside > .doz_row:nth-of-type(3) > .col-dz.col-dz-4 {
+  #s202611024bad952154152 .col-dz.col-dz-4 {
     margin-bottom: 20px;
   }
 }
