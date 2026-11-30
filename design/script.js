@@ -284,16 +284,132 @@
     }
   }
 
+  /**
+   * 모듈 G: '장학사업'(/Rooms) → '우산 문화예술제'(/Deluxe) 자동 연결
+   * 1) /Rooms 경로로 진입 시 즉시 /Deluxe로 리다이렉트
+   * 2) 헤더·모바일 메뉴·푸터의 /Rooms 링크도 /Deluxe로 바로 연결
+   */
+  function initProgramRedirect() {
+    const pathname = window.location.pathname.replace(/\/+$/, '');
+    if (pathname.toLowerCase() === '/rooms') {
+      window.location.replace('/Deluxe');
+      return true;
+    }
+
+    document.querySelectorAll('a[href="/Rooms"], a[href="/Rooms/"]').forEach(function (link) {
+      link.setAttribute('href', '/Deluxe');
+    });
+
+    return false;
+  }
+
+  /**
+   * 모듈 H: 우산 문화예술제(/Deluxe) — 제2회 티저 배너 & 참가신청(준비중) 페이지
+   * - /Deluxe: 곧 다가올 제2회 우산 문화예술제 안내 및 참가신청 링크(/Deluxe?apply=festival2) 삽입
+   * - /Deluxe?apply=festival2: '현재 준비중' 참가신청 안내 페이지 렌더링
+   */
+  function initArtsFestivalSection() {
+    const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    if (pathname !== '/deluxe') {
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('apply') === 'festival2') {
+      renderFestivalApplyPreparingPage();
+      return;
+    }
+
+    const bodySection = document.querySelector('#s20261102043323ce0802a .inside');
+    if (!bodySection || bodySection.querySelector('.iw-festival-banner')) {
+      return;
+    }
+
+    const banner = document.createElement('section');
+    banner.className = 'iw-festival-banner';
+    banner.setAttribute('aria-label', '제2회 우산 문화예술제 안내');
+    banner.innerHTML =
+      '<span class="iw-festival-badge">2ND WOOSAN ARTS FESTIVAL · COMING SOON</span>' +
+      '<h3 class="iw-festival-title">제2회 우산 문화예술제가 곧 찾아옵니다</h3>' +
+      '<p class="iw-festival-desc">' +
+      '  우산(右山) 윤현진 선생의 숭고한 뜻을 예술과 이야기로 잇는 자리.<br />' +
+      '  제1회의 따뜻한 울림에 이어, 더욱 깊고 풍성한 무대로 채워질 <strong>제2회 우산 문화예술제</strong>를 정성껏 준비하고 있습니다.' +
+      '</p>' +
+      '<div class="iw-festival-meta">' +
+      '  <span class="iw-festival-pill">일정 · 추후 공개 예정</span>' +
+      '  <span class="iw-festival-pill">장소 · 양산 일대 (예정)</span>' +
+      '  <span class="iw-festival-pill">모집 요강 · 곧 안내됩니다</span>' +
+      '</div>' +
+      '<div class="iw-festival-actions">' +
+      '  <a href="/Deluxe?apply=festival2" class="iw-festival-cta">제2회 문화예술제 참가신청 →</a>' +
+      '  <span class="iw-festival-subnote">세부 일정 확정 시 순차적으로 접수 오픈 예정</span>' +
+      '</div>';
+
+    bodySection.prepend(banner);
+  }
+
+  function renderFestivalApplyPreparingPage() {
+    if (document.querySelector('.iw-apply-page')) {
+      return;
+    }
+
+    // 기존 /Deluxe 본문 섹션 숨김 (헤더·푸터는 그대로 유지)
+    ['#s202611024132ac6e3cfba', '#s20261102043323ce0802a', '#s20261102d143a50262b5a'].forEach(
+      function (selector) {
+        const el = document.querySelector(selector);
+        if (el) {
+          el.style.display = 'none';
+        }
+      }
+    );
+
+    const footerWrap = document.querySelector('#doz_footer_wrap');
+    const applySection = document.createElement('section');
+    applySection.className = 'iw-apply-page';
+    applySection.setAttribute('aria-label', '제2회 우산 문화예술제 참가신청 안내');
+    applySection.innerHTML =
+      '<div class="iw-apply-card">' +
+      '  <span class="iw-apply-status">● 현재 준비중 · COMING SOON</span>' +
+      '  <h1 class="iw-apply-title">제2회 우산 문화예술제 참가신청</h1>' +
+      '  <p class="iw-apply-lead">현재 참가신청 페이지를 준비 중입니다.</p>' +
+      '  <p class="iw-apply-desc">' +
+      '    제2회 우산 문화예술제의 세부 일정과 모집 요강이 확정되는 대로<br />' +
+      '    이 페이지에서 바로 참가신청을 진행하실 수 있도록 오픈할 예정입니다.' +
+      '  </p>' +
+      '  <div class="iw-apply-info">' +
+      '    <strong>문의 안내</strong><br />' +
+      '    우산장학회 사무국 · Tel 055-361-0102<br />' +
+      '    공지사항은 열린마당을 통해 가장 먼저 안내해 드립니다.' +
+      '  </div>' +
+      '  <div class="iw-apply-actions">' +
+      '    <a href="/Deluxe" class="iw-apply-btn iw-apply-btn--primary">우산 문화예술제 안내로 돌아가기</a>' +
+      '    <a href="/Notice" class="iw-apply-btn iw-apply-btn--outline">열린마당(소식) 보기</a>' +
+      '  </div>' +
+      '</div>';
+
+    if (footerWrap && footerWrap.parentNode) {
+      footerWrap.parentNode.insertBefore(applySection, footerWrap);
+    } else {
+      document.body.appendChild(applySection);
+    }
+
+    document.title = '제2회 우산 문화예술제 참가신청 (준비중) | 우산장학회';
+  }
+
   /* ------------------------------------------------------------------------
      04. Bootstrap
      ------------------------------------------------------------------------ */
   function init() {
+    if (initProgramRedirect()) {
+      return;
+    }
     cleanTemplateRemnants();
     initScrollState();
     initScrollReveal();
     initSmoothAnchors();
     initDonateAccountCard();
     cleanFooterTypos();
+    initArtsFestivalSection();
   }
 
   onReady(init);

@@ -922,6 +922,233 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 }
 
 
+/* --------------------------------------------------------------------------
+   4-11. 제2회 우산 문화예술제 티저 카드 & 참가신청 준비중 페이지 (/Deluxe)
+   -------------------------------------------------------------------------- */
+.iw-festival-banner {
+  max-width: 960px;
+  margin: 0 auto 40px;
+  padding: 40px 36px;
+  border-radius: var(--iw-radius-lg);
+  background: linear-gradient(135deg, #1b3128 0%, #274438 60%, #2f4f41 100%);
+  color: #ffffff;
+  box-shadow: var(--iw-shadow-md);
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.iw-festival-banner::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 195, 122, 0.22) 0%, rgba(245, 195, 122, 0) 70%);
+  pointer-events: none;
+}
+
+.iw-festival-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--iw-radius-full);
+  background-color: rgba(245, 195, 122, 0.16);
+  border: 1px solid rgba(245, 195, 122, 0.45);
+  color: var(--iw-color-accent-light);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.iw-festival-title {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.iw-festival-desc {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 720px;
+}
+
+.iw-festival-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.iw-festival-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--iw-radius-sm);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.iw-festival-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.iw-festival-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--iw-radius-full);
+  background-color: var(--iw-color-accent-light);
+  color: #182b23 !important;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+.iw-festival-cta:hover {
+  background-color: #fbd292;
+  transform: translateY(-2px);
+}
+
+.iw-festival-subnote {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* 참가신청 준비중 전용 페이지 (/Deluxe?apply=festival2) */
+.iw-apply-page {
+  min-height: 62vh;
+  padding: 132px 20px 80px;
+  background: linear-gradient(180deg, var(--iw-color-surface) 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iw-apply-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 48px 36px;
+  border-radius: var(--iw-radius-lg);
+  background-color: #ffffff;
+  border: 1px solid var(--iw-color-border);
+  box-shadow: var(--iw-shadow-md);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.iw-apply-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--iw-radius-full);
+  background-color: var(--iw-color-accent-soft);
+  color: var(--iw-color-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.iw-apply-title {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  color: var(--iw-color-primary);
+  letter-spacing: -0.02em;
+}
+
+.iw-apply-lead {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--iw-color-text);
+}
+
+.iw-apply-desc {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--iw-color-text-muted);
+}
+
+.iw-apply-info {
+  margin: 0 0 30px;
+  padding: 16px 20px;
+  border-radius: var(--iw-radius-md);
+  background-color: var(--iw-color-surface);
+  border: 1px solid var(--iw-color-border);
+  font-size: 14px;
+  color: var(--iw-color-text-muted);
+  line-height: 1.7;
+}
+
+.iw-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.iw-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--iw-radius-full);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+.iw-apply-btn--primary {
+  background-color: var(--iw-color-primary);
+  color: #ffffff !important;
+}
+
+.iw-apply-btn--primary:hover {
+  background-color: var(--iw-color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.iw-apply-btn--outline {
+  background-color: #ffffff;
+  color: var(--iw-color-primary) !important;
+  border: 1px solid var(--iw-color-primary);
+}
+
+.iw-apply-btn--outline:hover {
+  background-color: var(--iw-color-surface);
+  transform: translateY(-1px);
+}
+
+
 /* ==========================================================================
    05. Utility Classes
    ========================================================================== */
@@ -1085,6 +1312,33 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 
   /* 장학생 추천 제출 버튼 모바일 풀폭 */
   #s20261102f0c73dbc51a0f a.btn.btn-primary._input_form_submit {
+    width: 100%;
+  }
+
+  /* 제2회 우산 문화예술제 티저 & 참가신청 준비중 모바일 대응 */
+  .iw-festival-banner {
+    margin: 0 12px 28px;
+    padding: 28px 20px;
+  }
+
+  .iw-festival-desc {
+    font-size: 14.5px;
+  }
+
+  .iw-festival-cta {
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .iw-apply-page {
+    padding: 104px 16px 56px;
+  }
+
+  .iw-apply-card {
+    padding: 32px 20px;
+  }
+
+  .iw-apply-btn {
     width: 100%;
   }
 }
