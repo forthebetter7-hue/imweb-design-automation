@@ -61,11 +61,16 @@
      ------------------------------------------------------------------------ */
 
   /**
-   * 모듈 A: 쇼핑몰 템플릿 잔재('+1,000 P' 툴팁) 안전 제거
-   * CSS 숨김과 함께 호버 시 툴팁이 다시 생성되지 않도록 속성도 정리합니다.
+   * 모듈 A: 쇼핑몰·호텔 템플릿 잔재 DOM 완전 제거
+   * 1) '+1,000 P' 적립금 툴팁
+   * 2) /PremireDeluxe 영문 호텔 데모 갤러리(#s202611029de840ff9e3b3)
+   * 3) 전 페이지 쇼핑 장바구니 모듈(fo-shopping-add-to-cart, magnet-shell)
+   * 4) 동적 로그인 팝업 내 '비회원 예약 조회' / '비회원 주문조회' 모달(MutationObserver 감시)
    */
-  function cleanTemplateRemnants() {
-    const joinTriggers = document.querySelectorAll(
+  function purgeShopAndHotelNodes(root) {
+    const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
+
+    const joinTriggers = scope.querySelectorAll(
       '#doz_header_wrap a.join_tooltip, #w20261102fc0492b8dfdf8 a.join_tooltip'
     );
     joinTriggers.forEach(function (el) {
@@ -74,10 +79,60 @@
       el.removeAttribute('title');
     });
 
-    const tooltips = document.querySelectorAll('#doz_header_wrap .login_btn_item .tooltip');
-    tooltips.forEach(function (tip) {
-      tip.remove();
+    // 정적·동적 쇼핑/호텔 잔재 노드 제거
+    const removeSelectors = [
+      '#doz_header_wrap .login_btn_item .tooltip',
+      '#s202611029de840ff9e3b3',
+      '#w20261102a6c2bc228966d',
+      'magnet-shell[data-manifest-url*="fo-shopping"]',
+      'fo-shopping-add-to-cart',
+      '#fo-shopping-add-to-cart',
+      '.modal_article.non_member_login',
+    ];
+
+    removeSelectors.forEach(function (selector) {
+      scope.querySelectorAll(selector).forEach(function (node) {
+        node.remove();
+      });
     });
+
+    // 로그인 팝업 내 '비회원 예약 조회' 버튼 및 바로 위 구분선 제거
+    scope
+      .querySelectorAll('.modal_article.login .non_btn, .modal_article.login a[onclick*="openGuestLogin"]')
+      .forEach(function (btn) {
+        const prev = btn.previousElementSibling;
+        if (prev && prev.classList && prev.classList.contains('divider')) {
+          prev.remove();
+        }
+        btn.remove();
+      });
+  }
+
+  function cleanTemplateRemnants() {
+    purgeShopAndHotelNodes(document);
+
+    // 로그인/모달이 AJAX로 열릴 때마다 비회원 예약·주문조회 요소를 즉시 제거
+    if (typeof window.MutationObserver === 'function' && document.body) {
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) {
+              purgeShopAndHotelNodes(node);
+              if (
+                node.matches &&
+                node.matches(
+                  '.modal_article.non_member_login, magnet-shell[data-manifest-url*="fo-shopping"], fo-shopping-add-to-cart'
+                )
+              ) {
+                node.remove();
+              }
+            }
+          });
+        });
+      });
+
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   /**

@@ -259,6 +259,18 @@
   display: none !important; /* [override] 장학회 성격에 맞지 않는 포인트 배지 숨김 */
 }
 
+/* 호텔 데모 갤러리(/PremireDeluxe), 비회원 예약·주문조회, 쇼핑 장바구니 모듈 완전 차단 */
+#s202611029de840ff9e3b3,
+#w20261102a6c2bc228966d,
+.modal_article.login .non_btn,
+.modal_article.login a[onclick*='openGuestLogin'],
+.modal_article.non_member_login,
+magnet-shell[data-manifest-url*='fo-shopping'],
+fo-shopping-add-to-cart,
+#fo-shopping-add-to-cart {
+  display: none !important; /* [override] 비영리 장학회와 무관한 호텔·쇼핑몰 잔재 제거 */
+}
+
 /* 스크롤 시 고정 헤더에 부드러운 그림자 및 가독성 높은 배경 부여 */
 body.iw-is-scrolled #doz_header_wrap {
   box-shadow: var(--iw-shadow-sm);
