@@ -958,10 +958,10 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   gap: 6px;
   padding: 6px 14px;
   margin-bottom: 16px;
-  border-radius: var(--iw-radius-full);
-  background-color: rgba(245, 195, 122, 0.16);
-  border: 1px solid rgba(245, 195, 122, 0.45);
-  color: var(--iw-color-accent-light);
+  border-radius: 9999px !important; /* [override] 아임웹 기본 0px 초기화 방지 */
+  background-color: rgba(245, 195, 122, 0.18) !important;
+  border: 1px solid rgba(245, 195, 122, 0.5) !important;
+  color: #f5c37a !important;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -995,41 +995,53 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   display: inline-flex;
   align-items: center;
   padding: 7px 14px;
-  border-radius: var(--iw-radius-sm);
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
   font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94) !important;
 }
 
 .iw-festival-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.iw-festival-cta {
-  display: inline-flex;
+#doz_body a.iw-festival-cta,
+.iw-festival-banner a.iw-festival-cta,
+a.iw-festival-cta {
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
-  border-radius: var(--iw-radius-full);
-  background-color: var(--iw-color-accent-light);
-  color: #182b23 !important;
-  font-size: 15.5px;
-  font-weight: 700;
+  padding: 15px 30px !important;
+  border: 2px solid #f5c37a !important; /* [override] 평상시에도 선명한 골드 버튼 유지 */
+  border-radius: 9999px !important; /* [override] 필 형태 강제 */
+  background-color: #f5c37a !important; /* [override] 아임웹 a 태그 투명 배경 덮어쓰기 */
+  color: #16261f !important; /* [override] 높은 가독성의 딥그린 텍스트 */
+  font-size: 16px !important;
+  font-weight: 700 !important;
   text-decoration: none !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26) !important;
   transition:
-    background-color var(--iw-duration-fast) var(--iw-ease),
-    transform var(--iw-duration-fast) var(--iw-ease);
+    background-color 200ms var(--iw-ease),
+    border-color 200ms var(--iw-ease),
+    transform 200ms var(--iw-ease),
+    box-shadow 200ms var(--iw-ease) !important;
 }
 
-.iw-festival-cta:hover {
-  background-color: #fbd292;
-  transform: translateY(-2px);
+#doz_body a.iw-festival-cta:hover,
+.iw-festival-banner a.iw-festival-cta:hover,
+a.iw-festival-cta:hover {
+  background-color: #ffffff !important; /* [override] 호버 시 밝은 화이트로 강한 강조 */
+  border-color: #ffffff !important;
+  color: #16261f !important;
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow:
+    0 12px 28px rgba(245, 195, 122, 0.45),
+    0 0 0 4px rgba(245, 195, 122, 0.3) !important;
 }
 
 .iw-festival-subnote {
@@ -1113,39 +1125,47 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   gap: 12px;
 }
 
-.iw-apply-btn {
-  display: inline-flex;
+#doz_body a.iw-apply-btn,
+a.iw-apply-btn {
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  border-radius: var(--iw-radius-full);
-  font-size: 14.5px;
-  font-weight: 600;
+  padding: 13px 26px !important;
+  border-radius: 9999px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
   text-decoration: none !important;
   transition:
-    background-color var(--iw-duration-fast) var(--iw-ease),
-    transform var(--iw-duration-fast) var(--iw-ease);
+    background-color 200ms var(--iw-ease),
+    transform 200ms var(--iw-ease),
+    box-shadow 200ms var(--iw-ease) !important;
 }
 
-.iw-apply-btn--primary {
-  background-color: var(--iw-color-primary);
+#doz_body a.iw-apply-btn--primary,
+a.iw-apply-btn--primary {
+  background-color: #233d32 !important;
+  border: 1px solid #233d32 !important;
   color: #ffffff !important;
 }
 
-.iw-apply-btn--primary:hover {
-  background-color: var(--iw-color-primary-hover);
-  transform: translateY(-1px);
+#doz_body a.iw-apply-btn--primary:hover,
+a.iw-apply-btn--primary:hover {
+  background-color: #182b23 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 43, 35, 0.22) !important;
 }
 
-.iw-apply-btn--outline {
-  background-color: #ffffff;
-  color: var(--iw-color-primary) !important;
-  border: 1px solid var(--iw-color-primary);
+#doz_body a.iw-apply-btn--outline,
+a.iw-apply-btn--outline {
+  background-color: #ffffff !important;
+  color: #233d32 !important;
+  border: 1px solid #233d32 !important;
 }
 
-.iw-apply-btn--outline:hover {
-  background-color: var(--iw-color-surface);
-  transform: translateY(-1px);
+#doz_body a.iw-apply-btn--outline:hover,
+a.iw-apply-btn--outline:hover {
+  background-color: #f6f1e7 !important;
+  transform: translateY(-2px);
 }
 
 
