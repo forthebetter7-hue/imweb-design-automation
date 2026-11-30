@@ -182,6 +182,108 @@
     });
   }
 
+  /**
+   * 모듈 E: 후원 안내(/26) 원클릭 '계좌번호 복사' 카드 생성
+   * 기존 일반 텍스트 계좌 문구를 스타일링된 카드 + 복사 버튼으로 업그레이드합니다.
+   */
+  function initDonateAccountCard() {
+    const donateWidget = document.querySelector('#text_w20261108fc899b4cd386e');
+    if (!donateWidget || donateWidget.querySelector('.iw-donate-card')) {
+      return;
+    }
+
+    const paragraphs = donateWidget.querySelectorAll('p');
+    let targetParagraph = null;
+    paragraphs.forEach(function (p) {
+      if (p.textContent && p.textContent.indexOf('807-15-0001362') !== -1) {
+        targetParagraph = p;
+      }
+    });
+
+    if (!targetParagraph) {
+      return;
+    }
+
+    const accountNumber = '807-15-0001362';
+    const card = document.createElement('div');
+    card.className = 'iw-donate-card';
+    card.innerHTML =
+      '<div class="iw-donate-card__info">' +
+      '  <span class="iw-donate-card__label">후원 계좌 안내</span>' +
+      '  <strong class="iw-donate-card__account">산림조합 807-15-0001362</strong>' +
+      '  <span class="iw-donate-card__holder">예금주: 우산장학회</span>' +
+      '</div>' +
+      '<button type="button" class="iw-copy-btn" aria-label="후원 계좌번호 복사">계좌번호 복사</button>';
+
+    const copyBtn = card.querySelector('.iw-copy-btn');
+    copyBtn.addEventListener('click', function () {
+      function markCopied() {
+        copyBtn.textContent = '복사 완료 ✓';
+        copyBtn.classList.add('is-copied');
+        window.setTimeout(function () {
+          copyBtn.textContent = '계좌번호 복사';
+          copyBtn.classList.remove('is-copied');
+        }, 2400);
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard
+          .writeText(accountNumber)
+          .then(markCopied)
+          .catch(function () {
+            fallbackCopy(accountNumber, markCopied);
+          });
+      } else {
+        fallbackCopy(accountNumber, markCopied);
+      }
+    });
+
+    targetParagraph.style.display = 'none';
+    targetParagraph.insertAdjacentElement('afterend', card);
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      if (typeof onSuccess === 'function') {
+        onSuccess();
+      }
+    } catch (e) {
+      // 클립보드 접근 불가 환경은 조용히 무시
+    }
+    document.body.removeChild(textarea);
+  }
+
+  /**
+   * 모듈 F: 공통 푸터 오타 및 전화번호 형식 방어적 보정
+   */
+  function cleanFooterTypos() {
+    const footerInfo = document.querySelector('#doz_footer_wrap .custom-text-info');
+    if (footerInfo) {
+      footerInfo.querySelectorAll('p').forEach(function (p) {
+        if (p.textContent && p.textContent.indexOf('Lincense') !== -1) {
+          p.textContent = p.textContent.replace('Lincense', 'License');
+        }
+      });
+    }
+
+    const companyLine = document.querySelector('#footer-company-info-line');
+    if (companyLine) {
+      companyLine.querySelectorAll('.footer-company-info__item').forEach(function (item) {
+        if (item.textContent && item.textContent.indexOf('0553610102') !== -1) {
+          item.textContent = item.textContent.replace('0553610102', '055-361-0102');
+        }
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------------
      04. Bootstrap
      ------------------------------------------------------------------------ */
@@ -190,6 +292,8 @@
     initScrollState();
     initScrollReveal();
     initSmoothAnchors();
+    initDonateAccountCard();
+    cleanFooterTypos();
   }
 
   onReady(init);

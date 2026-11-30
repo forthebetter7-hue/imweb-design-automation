@@ -540,6 +540,388 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 }
 
 
+/* --------------------------------------------------------------------------
+   4-6. 후원 안내 페이지 (/26 — #s20261108e63c26e9f7012)
+   -------------------------------------------------------------------------- */
+#s20261108e63c26e9f7012 {
+  padding-top: 48px !important; /* [override] 상단 여백 확보 */
+  padding-bottom: 64px !important; /* [override] 하단 여백 확보 */
+  background: linear-gradient(180deg, var(--iw-color-surface) 0%, #ffffff 100%) !important;
+}
+
+#text_w20261108fc899b4cd386e,
+#text_w20261108fc899b4cd386e * {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+}
+
+/* 과도한 기울임꼴(em) 및 넓은 자간(2px) 완화 */
+#text_w20261108fc899b4cd386e em {
+  font-style: normal !important; /* [override] 한글 시(詩) 가독성 개선 */
+}
+
+#text_w20261108fc899b4cd386e p {
+  line-height: 1.85 !important;
+}
+
+#text_w20261108fc899b4cd386e p span {
+  letter-spacing: -0.02em !important; /* [override] 인라인 letter-spacing: 2px 완화 */
+  color: var(--iw-color-text) !important;
+}
+
+/* 제목('함께 펼치는 우산') 강조 */
+#text_w20261108fc899b4cd386e p:nth-of-type(3) span {
+  font-size: 32px !important;
+  color: var(--iw-color-primary) !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 시 본문 크기 정돈 */
+#text_w20261108fc899b4cd386e p span[style*='font-size: 26px'] {
+  font-size: 19px !important; /* [override] 데스크톱 읽기 편한 크기 */
+  color: #36403b !important;
+}
+
+/* 새싹 이미지 프레임 정돈 */
+#w20261108c1a729a5c7021 ._img_box.img_wrap {
+  border-radius: var(--iw-radius-md);
+  overflow: hidden;
+  box-shadow: var(--iw-shadow-md);
+}
+
+#img_w20261108c1a729a5c7021.org_image {
+  border-radius: var(--iw-radius-md);
+}
+
+/* 원클릭 계좌번호 복사 후원 카드 (script.js가 생성) */
+.iw-donate-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 22px 24px;
+  border: 1px solid rgba(35, 61, 50, 0.18);
+  border-left: 4px solid var(--iw-color-primary);
+  border-radius: var(--iw-radius-md);
+  background-color: var(--iw-color-surface);
+  box-shadow: var(--iw-shadow-sm);
+  text-align: left;
+}
+
+.iw-donate-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iw-donate-card__label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--iw-color-accent);
+}
+
+.iw-donate-card__account {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--iw-color-primary);
+  letter-spacing: -0.01em;
+}
+
+.iw-donate-card__holder {
+  font-size: 14px;
+  color: var(--iw-color-text-muted);
+}
+
+.iw-copy-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: none;
+  border-radius: var(--iw-radius-full);
+  background-color: var(--iw-color-primary);
+  color: #ffffff;
+  font-family: var(--iw-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+.iw-copy-btn:hover {
+  background-color: var(--iw-color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.iw-copy-btn.is-copied {
+  background-color: var(--iw-color-accent);
+}
+
+
+/* --------------------------------------------------------------------------
+   4-7. 장학생 추천 폼 (/recommendation — #s20261102f0c73dbc51a0f)
+   -------------------------------------------------------------------------- */
+#s20261102f0c73dbc51a0f {
+  background-color: var(--iw-color-surface);
+  padding-bottom: 64px !important;
+}
+
+#w2026110251f319a661d76 h4 {
+  text-align: center;
+  font-size: 28px !important;
+  font-weight: 700;
+  color: var(--iw-color-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+#w20261107cb9b533cdf687 .form-widget {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 36px;
+  background-color: #ffffff;
+  border: 1px solid var(--iw-color-border);
+  border-radius: var(--iw-radius-md);
+  box-shadow: var(--iw-shadow-sm);
+}
+
+/* 드롭다운/날짜 입력칸에 중복 표시되는 아임웹 기본 검은 화살표(::before) 제거 */
+#s20261102f0c73dbc51a0f .form-select-wrap::before,
+#s20261102f0c73dbc51a0f .form-select-wrap:before {
+  display: none !important; /* [override] 네이티브 화살표와 겹치는 중복 ▼ 제거 */
+}
+
+#s20261102f0c73dbc51a0f .form-group {
+  margin-bottom: 22px;
+}
+
+#s20261102f0c73dbc51a0f .form-group > label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--iw-color-text);
+  margin-bottom: 8px;
+}
+
+#s20261102f0c73dbc51a0f .form-control {
+  border: 1px solid #d5d1c8 !important;
+  border-radius: var(--iw-radius-sm) !important;
+  padding: 10px 14px !important;
+  font-size: 15px !important;
+  color: var(--iw-color-text);
+  transition:
+    border-color var(--iw-duration-fast) var(--iw-ease),
+    box-shadow var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s20261102f0c73dbc51a0f .form-control:focus {
+  border-color: var(--iw-color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(35, 61, 50, 0.12) !important;
+  outline: none;
+}
+
+/* 좁았던 장학생 생년월일 입력칸 확장 */
+#s20261102f0c73dbc51a0f .datetime_wrap .form-select-wrap,
+#input_time_0VO80qh132 {
+  width: 100% !important;
+  max-width: 260px !important;
+}
+
+/* 파일 올리기 버튼 정돈 */
+#s20261102f0c73dbc51a0f a.btn.btn-default.form_widget_btn {
+  border: 1px solid var(--iw-color-primary) !important;
+  border-radius: var(--iw-radius-sm) !important;
+  background-color: var(--iw-color-surface) !important;
+  color: var(--iw-color-primary) !important;
+  font-weight: 600;
+  padding: 9px 18px !important;
+  transition: background-color var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s20261102f0c73dbc51a0f a.btn.btn-default.form_widget_btn:hover {
+  background-color: var(--iw-color-accent-soft) !important;
+}
+
+/* 제출('작성') 버튼 — 브랜드 딥그린 필 버튼 */
+#s20261102f0c73dbc51a0f .form.text-left {
+  text-align: center !important;
+  margin-top: 28px;
+}
+
+#s20261102f0c73dbc51a0f a.btn.btn-primary._input_form_submit {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  padding: 14px 36px !important;
+  border: none !important;
+  border-radius: var(--iw-radius-full) !important;
+  background-color: var(--iw-color-primary) !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 600;
+  box-shadow: var(--iw-shadow-sm);
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s20261102f0c73dbc51a0f a.btn.btn-primary._input_form_submit:hover {
+  background-color: var(--iw-color-primary-hover) !important;
+  transform: translateY(-2px);
+}
+
+
+/* --------------------------------------------------------------------------
+   4-8. 3대 사업 페이지 (/Standard, /Deluxe, /PremireDeluxe)
+   -------------------------------------------------------------------------- */
+/* 상단 gallery2 배너 위 어두운 그라데이션 딤 추가 → 흰색 제목 시인성 확보 */
+#s2026110249dca4bc33516 .gallery2 .slide_overlay,
+#s202611024132ac6e3cfba .gallery2 .slide_overlay,
+#s202611029de840ff9e3b3 .gallery2 .slide_overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 28, 23, 0.28) 0%,
+    rgba(16, 28, 23, 0.5) 100%
+  ) !important; /* [override] 밝은 배경 위 흰색 캡션 대비 보강 */
+}
+
+#s2026110249dca4bc33516 .gallery2 .text_wrap p.title,
+#s202611024132ac6e3cfba .gallery2 .text_wrap p.title,
+#s202611029de840ff9e3b3 .gallery2 .text_wrap p.title {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  word-break: keep-all !important;
+}
+
+/* 본문 저대비 회색(#888) → 고대비 차콜(#3f4743) & 한글 줄바꿈 보정 */
+#s20261102dd13c9d3febb4,
+#s20261102dd13c9d3febb4 *,
+#s20261102043323ce0802a,
+#s20261102043323ce0802a *,
+#s20261102b947d7cbc05c5,
+#s20261102b947d7cbc05c5 * {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+}
+
+#s20261102dd13c9d3febb4 span[style*='136, 136, 136'],
+#s20261102043323ce0802a span[style*='136, 136, 136'],
+#s20261102b947d7cbc05c5 span[style*='136, 136, 136'] {
+  color: #3f4743 !important; /* [override] #888 대비 부족 해소 (WCAG AAA) */
+  line-height: 1.85 !important;
+}
+
+#s20261102dd13c9d3febb4 blockquote,
+#s20261102043323ce0802a blockquote,
+#s20261102b947d7cbc05c5 blockquote {
+  border-left: 3px solid var(--iw-color-primary) !important;
+  padding-left: 18px !important;
+}
+
+/* 3대 사업 페이지 하단 CTA 버튼 브랜드 통일 */
+#s20261102043323ce0802a .button_wrap a.btn,
+#s20261102b947d7cbc05c5 .button_wrap a.btn {
+  border-radius: var(--iw-radius-full) !important;
+  background-color: var(--iw-color-primary) !important;
+  border-color: var(--iw-color-primary) !important;
+  color: #ffffff !important;
+  padding: 13px 28px !important;
+  font-weight: 600;
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+#s20261102043323ce0802a .button_wrap a.btn:hover,
+#s20261102b947d7cbc05c5 .button_wrap a.btn:hover {
+  background-color: var(--iw-color-primary-hover) !important;
+  transform: translateY(-2px);
+}
+
+
+/* --------------------------------------------------------------------------
+   4-9. 열린마당 (/Notice — #s20261102fc13dd9ebd90a & #s20261102934de06af08fe)
+   -------------------------------------------------------------------------- */
+#text_w20261102e11f63ce0eeeb,
+#text_w20261102e11f63ce0eeeb * {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+}
+
+#text_w20261102e11f63ce0eeeb {
+  padding: 32px 28px !important;
+  border-radius: var(--iw-radius-md);
+  overflow: hidden;
+  box-shadow: var(--iw-shadow-md);
+}
+
+#text_w20261102e11f63ce0eeeb > .text_bg_color {
+  background-color: rgba(35, 61, 50, 0.88) !important; /* [override] 올리브 골드 박스를 브랜드 딥그린으로 통일 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--iw-radius-md);
+}
+
+#text_w20261102e11f63ce0eeeb h3 em {
+  font-style: normal !important; /* [override] 제목 기울임 제거 */
+}
+
+/* 과도하게 컸던(219x111px) 배너 CTA 버튼 균형 보정 */
+#w20261102ab87be50c1f9d a.btn.btn_efd21b32ab832 {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: auto !important;
+  padding: 13px 28px !important; /* [override] 과다 상하 여백 정돈 */
+  border-radius: var(--iw-radius-full) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  background-color: #ffffff !important;
+  color: var(--iw-color-primary) !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  box-shadow: var(--iw-shadow-sm);
+  transition:
+    background-color var(--iw-duration-fast) var(--iw-ease),
+    transform var(--iw-duration-fast) var(--iw-ease);
+}
+
+#w20261102ab87be50c1f9d a.btn.btn_efd21b32ab832:hover {
+  background-color: var(--iw-color-accent-soft) !important;
+  transform: translateY(-2px);
+}
+
+/* 게시판 검색창 정돈 */
+#s20261102934de06af08fe #reviewSearch input.form-control {
+  border-radius: var(--iw-radius-full) !important;
+  border: 1px solid var(--iw-color-border) !important;
+  padding-left: 16px !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   4-10. 공통 푸터 (#doz_footer_wrap)
+   -------------------------------------------------------------------------- */
+#doz_footer_wrap {
+  background-color: var(--iw-color-surface);
+  border-top: 1px solid var(--iw-color-border);
+}
+
+#doz_footer_wrap,
+#doz_footer_wrap * {
+  word-break: keep-all !important; /* [override] 모바일 '우/산장학회' 단어 중간 끊김 방지 */
+  overflow-wrap: break-word !important;
+}
+
+#doz_footer_wrap .footer-company-info {
+  line-height: 1.75;
+  color: var(--iw-color-text-muted);
+}
+
+
 /* ==========================================================================
    05. Utility Classes
    ========================================================================== */
@@ -619,6 +1001,55 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   #s202611024bad952154152 .col-dz.col-dz-4 {
     margin-bottom: 20px;
   }
+
+  /* 후원 안내(/26) 모바일: 본문 크기, 이미지 인라인 고정 폭/높이(610x813) 해제 */
+  #s20261108e63c26e9f7012 {
+    padding-top: 28px !important;
+    padding-bottom: 40px !important;
+  }
+
+  #text_w20261108fc899b4cd386e p:nth-of-type(3) span {
+    font-size: 24px !important;
+  }
+
+  #text_w20261108fc899b4cd386e p span[style*='font-size: 26px'] {
+    font-size: 15.5px !important;
+  }
+
+  #img_w20261108c1a729a5c7021.org_image {
+    width: 100% !important; /* [override] 인라인 width: 610px 해제 */
+    height: auto !important; /* [override] 인라인 height: 813px 해제 */
+  }
+
+  #w20261108c1a729a5c7021 .overlay._overlay {
+    width: 100% !important;
+    height: 100% !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 장학생 추천(/recommendation) 모바일 폼 카드 여백 */
+  #w20261107cb9b533cdf687 .form-widget {
+    padding: 24px 18px;
+  }
+
+  #w2026110251f319a661d76 h4 {
+    font-size: 23px !important;
+  }
+
+  /* 공통 푸터 모바일 메뉴 균형 정렬 */
+  #doz_footer_wrap .foot-main-nav ul.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+  }
+
+  #doz_footer_wrap .foot-main-nav ul.nav > li {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 }
 
 @media (max-width: 767px) {
@@ -634,6 +1065,27 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   #s20261102fc82371caca53 a.btn.btn-lg {
     padding: 12px 24px !important;
     font-size: 14px !important;
+  }
+
+  /* 후원 안내 계좌 복사 카드 모바일 세로 배치 */
+  .iw-donate-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 16px;
+  }
+
+  .iw-donate-card__account {
+    font-size: 18px;
+  }
+
+  .iw-copy-btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  /* 장학생 추천 제출 버튼 모바일 풀폭 */
+  #s20261102f0c73dbc51a0f a.btn.btn-primary._input_form_submit {
+    width: 100%;
   }
 }
 
