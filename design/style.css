@@ -648,32 +648,44 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   color: var(--iw-color-text-muted);
 }
 
-.iw-copy-btn {
+#doz_body button.iw-copy-btn,
+.iw-donate-card button.iw-copy-btn,
+button.iw-copy-btn {
   flex-shrink: 0;
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  padding: 11px 20px;
-  border: none;
-  border-radius: var(--iw-radius-full);
-  background-color: var(--iw-color-primary);
-  color: #ffffff;
-  font-family: var(--iw-font-sans);
-  font-size: 14px;
-  font-weight: 600;
+  padding: 12px 22px !important;
+  border: 1px solid #233d32 !important;
+  border-radius: 9999px !important; /* [override] 아임웹 기본 버튼 초기화 방지 */
+  background-color: #233d32 !important; /* [override] 아임웹 투명 버튼 배경 덮어쓰기 */
+  color: #ffffff !important;
+  font-family: var(--iw-font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 43, 35, 0.16) !important;
   transition:
-    background-color var(--iw-duration-fast) var(--iw-ease),
-    transform var(--iw-duration-fast) var(--iw-ease);
+    background-color 200ms var(--iw-ease),
+    border-color 200ms var(--iw-ease),
+    transform 200ms var(--iw-ease) !important;
 }
 
-.iw-copy-btn:hover {
-  background-color: var(--iw-color-primary-hover);
+#doz_body button.iw-copy-btn:hover,
+.iw-donate-card button.iw-copy-btn:hover,
+button.iw-copy-btn:hover {
+  background-color: #182b23 !important;
+  border-color: #182b23 !important;
+  color: #ffffff !important;
   transform: translateY(-1px);
 }
 
-.iw-copy-btn.is-copied {
-  background-color: var(--iw-color-accent);
+#doz_body button.iw-copy-btn.is-copied,
+.iw-donate-card button.iw-copy-btn.is-copied,
+button.iw-copy-btn.is-copied {
+  background-color: #b58938 !important;
+  border-color: #b58938 !important;
+  color: #ffffff !important;
 }
 
 
