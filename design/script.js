@@ -16,9 +16,11 @@
 (function (window, document) {
   'use strict';
 
-  if (window.__IW_CUSTOM_INIT__) {
+  const SCRIPT_VERSION = '20261130-b';
+  if (window.__IW_CUSTOM_INIT_VER__ === SCRIPT_VERSION) {
     return;
   }
+  window.__IW_CUSTOM_INIT_VER__ = SCRIPT_VERSION;
   window.__IW_CUSTOM_INIT__ = true;
 
   /* ------------------------------------------------------------------------
