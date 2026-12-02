@@ -16,7 +16,7 @@
 (function (window, document) {
   'use strict';
 
-  const SCRIPT_VERSION = '20261130-b';
+  const SCRIPT_VERSION = '20261202-v2';
   if (window.__IW_CUSTOM_INIT_VER__ === SCRIPT_VERSION) {
     return;
   }
@@ -297,6 +297,39 @@
 
     targetParagraph.style.display = 'none';
     targetParagraph.insertAdjacentElement('afterend', card);
+
+    // Phase 3 확정: 함께하기(/26) 하단에 '이사·협력위원 입회 안내' 통합 섹션 추가
+    const donateSectionInside = document.querySelector('#s20261108e63c26e9f7012 .inside');
+    if (donateSectionInside && !donateSectionInside.querySelector('.iw-join-section')) {
+      const joinBox = document.createElement('section');
+      joinBox.className = 'iw-join-section';
+      joinBox.setAttribute('aria-label', '이사 및 협력위원 입회 안내');
+      joinBox.innerHTML =
+        '<span class="iw-support-tag">열린 참여 · 정관 제13조</span>' +
+        '<h3 class="iw-support-title">이사 · 협력위원 입회 안내</h3>' +
+        '<p class="iw-support-desc">' +
+        '  우산장학회는 뜻을 함께하는 누구나 참여할 수 있는 우리 모두의 장학회입니다.<br />' +
+        '  정관에 따른 연 분담금과 5단계 입회 절차를 통해 장학회의 든든한 동반자가 되어 주세요.' +
+        '</p>' +
+        '<div class="iw-tier-list">' +
+        '  <div class="iw-tier-row"><strong>위촉직 자문위원</strong><span>연 50만 원</span></div>' +
+        '  <div class="iw-tier-row"><strong>이사</strong><span>연 30만 원</span></div>' +
+        '  <div class="iw-tier-row"><strong>협력위원</strong><span>연 12만 원</span></div>' +
+        '</div>' +
+        '<p style="font-size:13px; color:#5a6560; margin:-10px 0 20px;">※ 위원 경조비 연 3만 원 별도 (고문 및 당연직 자문 제외)</p>' +
+        '<div class="iw-steps-grid">' +
+        '  <div class="iw-step-box"><span class="iw-step-box__num">STEP 01</span><p class="iw-step-box__text">입회신청서·동의서 접수</p></div>' +
+        '  <div class="iw-step-box"><span class="iw-step-box__num">STEP 02</span><p class="iw-step-box__text">회원관리위원회 자격 심의</p></div>' +
+        '  <div class="iw-step-box"><span class="iw-step-box__num">STEP 03</span><p class="iw-step-box__text">운영위원회 최종 의결</p></div>' +
+        '  <div class="iw-step-box"><span class="iw-step-box__num">STEP 04</span><p class="iw-step-box__text">결과 안내 및 회비 납부</p></div>' +
+        '  <div class="iw-step-box"><span class="iw-step-box__num">STEP 05</span><p class="iw-step-box__text">분과 배정 및 채널 초대</p></div>' +
+        '</div>' +
+        '<div class="iw-apply-actions">' +
+        '  <a href="tel:055-361-0102" class="iw-apply-btn iw-apply-btn--primary">장학회 사무국 입회 문의 (055-361-0102)</a>' +
+        '  <a href="/Notice" class="iw-apply-btn iw-apply-btn--outline">열린마당 바로가기</a>' +
+        '</div>';
+      donateSectionInside.appendChild(joinBox);
+    }
   }
 
   function fallbackCopy(text, onSuccess) {
@@ -387,15 +420,15 @@
     banner.setAttribute('aria-label', '제2회 우산 문화예술제 안내');
     banner.innerHTML =
       '<span class="iw-festival-badge">2ND WOOSAN ARTS FESTIVAL · COMING SOON</span>' +
-      '<h3 class="iw-festival-title">제2회 우산 문화예술제가 곧 찾아옵니다</h3>' +
+      '<h3 class="iw-festival-title">제2회 우산 문화예술제 · 미술 경연대회가 곧 찾아옵니다</h3>' +
       '<p class="iw-festival-desc">' +
-      '  우산(右山) 윤현진 선생의 숭고한 뜻을 예술과 이야기로 잇는 자리.<br />' +
-      '  제1회의 따뜻한 울림에 이어, 더욱 깊고 풍성한 무대로 채워질 <strong>제2회 우산 문화예술제</strong>를 정성껏 준비하고 있습니다.' +
+      '  우산(右山) 윤현진 선생의 나눔과 배려 정신을 예술로 잇는 자리.<br />' +
+      '  제1회의 따뜻한 울림에 이어, <strong>미술 경연대회</strong>로 펼쳐질 제2회 우산 문화예술제를 정성껏 준비하고 있습니다.' +
       '</p>' +
       '<div class="iw-festival-meta">' +
-      '  <span class="iw-festival-pill">일정 · 추후 공개 예정</span>' +
-      '  <span class="iw-festival-pill">장소 · 양산 일대 (예정)</span>' +
-      '  <span class="iw-festival-pill">모집 요강 · 곧 안내됩니다</span>' +
+      '  <span class="iw-festival-pill">분야 · 미술 경연대회</span>' +
+      '  <span class="iw-festival-pill">일정 · 추후 공지 (미정)</span>' +
+      '  <span class="iw-festival-pill">장소 · 추후 공지 (미정)</span>' +
       '</div>' +
       '<div class="iw-festival-actions">' +
       '  <a href="/Deluxe?apply=festival2" class="iw-festival-cta">제2회 문화예술제 참가신청 →</a>' +
@@ -403,6 +436,128 @@
       '</div>';
 
     bodySection.prepend(banner);
+  }
+
+  /**
+   * 모듈 I: 메인 페이지 Stitch 2차 확정 섹션 자동 렌더링
+   * - 5대 맞춤형 장학금 체계 (시행세칙 기준)
+   * - 제2회 우산 문화예술제 · 미술 경연대회 하이라이트 배너
+   * - 함께하기 (후원 계좌 복사 + 이사·협력위원 입회 안내)
+   * ※ 가상 통계·'재단' 표기·미확인 상금/장소 없이 공식 사실만 반영
+   */
+  function initHomeStitchSections() {
+    const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    if (pathname !== '' && pathname !== '/index') {
+      return;
+    }
+
+    const programSection = document.querySelector('#s202611024bad952154152');
+    if (!programSection || document.querySelector('#iw-home-tracks')) {
+      return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.id = 'iw-home-stitch-sections';
+    wrapper.innerHTML =
+      /* 1) 5대 맞춤형 장학금 체계 */
+      '<section id="iw-home-tracks" class="iw-home-band iw-home-band--ivory" aria-label="5대 맞춤형 장학금 체계">' +
+      '  <div class="iw-home-inner">' +
+      '    <div class="iw-home-header">' +
+      '      <span class="iw-home-eyebrow">SCHOLARSHIP TRACKS</span>' +
+      '      <h2 class="iw-home-title">5대 맞춤형 장학금 체계</h2>' +
+      '      <span class="iw-home-badge">양산시 3년 이상 거주 학생 · 매년 2월 정기 선발</span>' +
+      '      <p class="iw-home-sub">시행세칙에 따라 등록금·교재비·생활비까지 사각지대 없이 지원하며, 양산의 모든 학생들이 꿈에 집중할 수 있도록 돕습니다.</p>' +
+      '    </div>' +
+      '    <div class="iw-tracks-grid">' +
+      '      <article class="iw-track-card"><span class="iw-track-num">01</span><h3 class="iw-track-name">학업성적 우수</h3><p class="iw-track-desc">품행이 단정하고 학업성적이 우수한 양산 관내 중·고·대학생 지원</p></article>' +
+      '      <article class="iw-track-card"><span class="iw-track-num">02</span><h3 class="iw-track-name">특기 장학금</h3><p class="iw-track-desc">문화·예술·체육·과학·기능 분야 광역시·도 이상 1위(전국 3위 이상) 입상자</p></article>' +
+      '      <article class="iw-track-card"><span class="iw-track-num">03</span><h3 class="iw-track-name">꿈드림 장학금</h3><p class="iw-track-desc">가정형편으로 수학이 곤란한 기초수급·차상위·한부모·무주택 가정 학생</p></article>' +
+      '      <article class="iw-track-card"><span class="iw-track-num">04</span><h3 class="iw-track-name">미래인재육성</h3><p class="iw-track-desc">우수한 학업 역량을 갖춘 고등학교 1학년 재학생 및 4년제 대학 입학예정자</p></article>' +
+      '      <article class="iw-track-card"><span class="iw-track-num">05</span><h3 class="iw-track-name">기타 장학금</h3><p class="iw-track-desc">유관단체 추천, 조손가정, 지역사회에 헌신·봉사하거나 의로운 일을 한 학생</p></article>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>' +
+      /* 2) 제2회 우산 문화예술제 · 미술 경연대회 배너 */
+      '<section class="iw-home-band iw-home-band--white" aria-label="제2회 우산 문화예술제 안내">' +
+      '  <div class="iw-home-inner">' +
+      '    <div class="iw-festival-banner" style="margin-bottom:0;">' +
+      '      <span class="iw-festival-badge">2ND WOOSAN ARTS FESTIVAL · COMING SOON</span>' +
+      '      <h2 class="iw-festival-title">제2회 우산 문화예술제 · 미술 경연대회가 곧 찾아옵니다</h2>' +
+      '      <p class="iw-festival-desc">제1회의 따뜻한 울림을 이어, 양산의 청소년과 시민이 예술로 소통하는 <strong>미술 경연대회</strong>를 정성껏 준비하고 있습니다.</p>' +
+      '      <div class="iw-festival-meta">' +
+      '        <span class="iw-festival-pill">분야 · 미술 경연대회</span>' +
+      '        <span class="iw-festival-pill">일정 · 추후 공지 (미정)</span>' +
+      '        <span class="iw-festival-pill">장소 · 추후 공지 (미정)</span>' +
+      '      </div>' +
+      '      <div class="iw-festival-actions">' +
+      '        <a href="/Deluxe?apply=festival2" class="iw-festival-cta">참가신청 안내 보기 →</a>' +
+      '        <span class="iw-festival-subnote">세부 일정 확정 시 열린마당 및 본 페이지를 통해 공지</span>' +
+      '      </div>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>' +
+      /* 3) 함께하기 (후원 계좌 복사 + 이사·협력위원 입회 안내) */
+      '<section class="iw-home-band iw-home-band--ivory" aria-label="후원 및 위원 입회 안내">' +
+      '  <div class="iw-home-inner">' +
+      '    <div class="iw-home-header">' +
+      '      <span class="iw-home-eyebrow">TOGETHER WITH WOOSAN</span>' +
+      '      <h2 class="iw-home-title">함께 만드는 양산의 내일, 우산장학회와 동행해 주세요</h2>' +
+      '    </div>' +
+      '    <div class="iw-support-grid">' +
+      '      <article class="iw-support-card">' +
+      '        <div>' +
+      '          <span class="iw-support-tag">장학기금 후원</span>' +
+      '          <h3 class="iw-support-title">후원으로 함께하기</h3>' +
+      '          <p class="iw-support-desc">보내주신 정성은 양산의 미래 인재를 위한 장학금과 문화예술·사회공헌 사업에 투명하게 사용됩니다.</p>' +
+      '          <div class="iw-account-box">' +
+      '            <span class="iw-account-box__label">우산장학회 공식 후원 계좌</span>' +
+      '            <strong class="iw-account-box__num">산림조합 807-15-0001362</strong>' +
+      '            <span class="iw-account-box__holder">예금주: 우산장학회</span>' +
+      '          </div>' +
+      '        </div>' +
+      '        <button type="button" class="iw-copy-btn" data-iw-copy="807-15-0001362" style="width:100%;">계좌번호 복사</button>' +
+      '      </article>' +
+      '      <article class="iw-support-card">' +
+      '        <div>' +
+      '          <span class="iw-support-tag">열린 참여</span>' +
+      '          <h3 class="iw-support-title">이사 · 협력위원 입회 안내</h3>' +
+      '          <p class="iw-support-desc">뜻을 함께하는 누구나 참여할 수 있는 우리 모두의 장학회입니다.</p>' +
+      '          <div class="iw-tier-list">' +
+      '            <div class="iw-tier-row"><strong>위촉직 자문위원</strong><span>연 50만 원</span></div>' +
+      '            <div class="iw-tier-row"><strong>이사</strong><span>연 30만 원</span></div>' +
+      '            <div class="iw-tier-row"><strong>협력위원</strong><span>연 12만 원</span></div>' +
+      '          </div>' +
+      '        </div>' +
+      '        <a href="/26" class="iw-apply-btn iw-apply-btn--outline" style="width:100%;">입회 절차 및 후원 자세히 보기 →</a>' +
+      '      </article>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>';
+
+    programSection.insertAdjacentElement('afterend', wrapper);
+
+    // 메인 페이지 계좌 복사 버튼 동작 연결
+    const homeCopyBtn = wrapper.querySelector('[data-iw-copy]');
+    if (homeCopyBtn) {
+      homeCopyBtn.addEventListener('click', function () {
+        const account = homeCopyBtn.getAttribute('data-iw-copy');
+        function markCopied() {
+          homeCopyBtn.textContent = '복사 완료 ✓';
+          homeCopyBtn.classList.add('is-copied');
+          window.setTimeout(function () {
+            homeCopyBtn.textContent = '계좌번호 복사';
+            homeCopyBtn.classList.remove('is-copied');
+          }, 2400);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(account).then(markCopied).catch(function () {
+            fallbackCopy(account, markCopied);
+          });
+        } else {
+          fallbackCopy(account, markCopied);
+        }
+      });
+    }
   }
 
   function renderFestivalApplyPreparingPage() {
@@ -467,6 +622,7 @@
     initDonateAccountCard();
     cleanFooterTypos();
     initArtsFestivalSection();
+    initHomeStitchSections();
   }
 
   onReady(init);

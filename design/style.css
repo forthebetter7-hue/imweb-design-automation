@@ -423,8 +423,24 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 
 
 /* --------------------------------------------------------------------------
-   4-4. 섹션 3: 우산(右山) 윤현진 추모 (#s20261104b68645452c570)
+   4-4. 섹션 3: 우산(右山) 윤현진 헤리티지 섹션 (#s20261104b68645452c570)
+   --------------------------------------------------------------------------
+   Stitch 2차 확정 시안 반영:
+   무거운 추모 무드를 배제하고 밝고 품격 있는 웜 아이보리(#FAF9F5) 에디토리얼 톤으로 전환.
+   기존 홈페이지의 실제 초상화 사진과 공식 소개 문구를 그대로 계승합니다.
    -------------------------------------------------------------------------- */
+#s20261104b68645452c570 {
+  background-color: var(--iw-color-surface) !important; /* [override] 밝고 따뜻한 웜 아이보리 배경 */
+  border-top: 1px solid var(--iw-color-border);
+  border-bottom: 1px solid var(--iw-color-border);
+}
+
+#s20261104b68645452c570 .section_bg_img,
+#s20261104b68645452c570 .section_bg_color {
+  background-image: none !important; /* [override] 어두운 흑백 산 배경 대신 밝은 헤리티지 톤 적용 */
+  background-color: var(--iw-color-surface) !important;
+}
+
 #text_w20261104f47a0b5d22a02,
 #text_w20261104f47a0b5d22a02 * {
   word-break: keep-all !important; /* [override] 모바일 한글 단어 중간 끊김 방지 */
@@ -432,49 +448,85 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 }
 
 #text_w20261104f47a0b5d22a02 {
-  padding: 36px 32px !important; /* [override] 다크 카드 내부 여백 보강 */
-  border-radius: var(--iw-radius-md);
+  padding: 40px 36px !important; /* [override] 에디토리얼 카드 내부 여백 */
+  border-radius: var(--iw-radius-lg);
   overflow: hidden;
-  box-shadow: var(--iw-shadow-dark);
+  box-shadow: var(--iw-shadow-sm);
 }
 
 #text_w20261104f47a0b5d22a02 .text_bg_color {
-  background-color: rgba(20, 30, 26, 0.9) !important; /* [override] 밝은 안개 배경 위 명도 대비 강화 */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--iw-radius-md);
+  background-color: #ffffff !important; /* [override] 웜 아이보리 위 정갈한 화이트 카드 */
+  border: 1px solid var(--iw-color-border);
+  border-radius: var(--iw-radius-lg);
 }
 
-/* 제목 및 '우산(右山)' 강조 컬러: 저대비 주황(#FF7C01) → 고대비 웜 골드(#F5C37A) */
-#text_w20261104f47a0b5d22a02 h6 span,
-#text_w20261104f47a0b5d22a02 p span[style*='255, 124, 1'] {
-  color: var(--iw-color-accent-light) !important; /* [override] WCAG AA 이상 명도 대비 확보 */
+/* 상단 'OUR HERITAGE · 우산의 정신' 에디토리얼 라벨 */
+#text_w20261104f47a0b5d22a02 .text-table::before {
+  content: 'OUR HERITAGE · 우산의 정신';
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background-color: var(--iw-color-accent-soft);
+  border: 1px solid rgba(181, 137, 56, 0.35);
+  color: var(--iw-color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* 제목 및 '우산(右山)' 강조 컬러: 딥 포레스트 그린 & 웜 골드 */
+#text_w20261104f47a0b5d22a02 h6 span {
+  color: var(--iw-color-primary) !important; /* [override] 밝은 카드 위 선명한 딥그린 제목 */
+  font-size: 26px !important;
   letter-spacing: -0.02em !important;
 }
 
-/* 과도한 자간(letter-spacing: 3px) 완화 및 한글 가독성 개선 */
+#text_w20261104f47a0b5d22a02 p span[style*='255, 124, 1'] {
+  color: var(--iw-color-accent) !important; /* [override] 브랜드 웜 헤리티지 골드 강조 */
+  letter-spacing: -0.02em !important;
+}
+
+/* 어록 인용구 골드 좌측 보더 */
+#text_w20261104f47a0b5d22a02 blockquote {
+  border-left: 4px solid var(--iw-color-accent) !important;
+  padding-left: 16px !important;
+  margin: 18px 0 !important;
+}
+
+/* 과도한 자간(letter-spacing: 3px) 완화 및 밝은 배경용 딥 차콜 본문 */
 #text_w20261104f47a0b5d22a02 p,
 #text_w20261104f47a0b5d22a02 blockquote,
 #text_w20261104f47a0b5d22a02 blockquote p {
-  line-height: 1.75 !important;
+  line-height: 1.8 !important;
+  color: var(--iw-color-text) !important;
 }
 
 #text_w20261104f47a0b5d22a02 p span,
 #text_w20261104f47a0b5d22a02 blockquote span {
-  letter-spacing: -0.01em !important; /* [override] 인라인 letter-spacing: 3px 완화 */
-  font-size: 20px !important; /* [override] 데스크톱 장문 가독성 최적화 */
+  color: var(--iw-color-text) !important; /* [override] 화이트 카드 위 고대비 차콜 텍스트 */
+  letter-spacing: -0.015em !important; /* [override] 인라인 letter-spacing: 3px 완화 */
+  font-size: 18px !important; /* [override] 데스크톱 장문 가독성 최적화 */
 }
 
-/* 인물 초상화 프레임 정돈 */
+#text_w20261104f47a0b5d22a02 blockquote span {
+  color: var(--iw-color-primary) !important;
+  font-weight: 600;
+  font-size: 20px !important;
+}
+
+/* 인물 초상화 프레임 정돈 (실제 기존 사진 3a59de8c537cc.png 유지) */
 #w20261104fd981dd5bf73d ._img_box.img_wrap._image_widget_lightbox {
-  border-radius: var(--iw-radius-md);
+  border-radius: var(--iw-radius-lg);
   overflow: hidden;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid rgba(181, 137, 56, 0.35);
+  box-shadow: var(--iw-shadow-md);
 }
 
 #img_w20261104fd981dd5bf73d.org_image {
-  border-radius: var(--iw-radius-md);
-  box-shadow: var(--iw-shadow-dark);
+  border-radius: 12px;
 }
 
 
@@ -1195,6 +1247,283 @@ a.iw-apply-btn--outline:hover {
 }
 
 
+/* --------------------------------------------------------------------------
+   4-12. 메인 페이지 Stitch 2차 확정 섹션 (5대 장학금 · 문화예술제 · 함께하기)
+   -------------------------------------------------------------------------- */
+.iw-home-band {
+  width: 100%;
+  padding: 72px 20px;
+  font-family: var(--iw-font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.iw-home-band--ivory {
+  background-color: var(--iw-color-surface);
+  border-top: 1px solid var(--iw-color-border);
+  border-bottom: 1px solid var(--iw-color-border);
+}
+
+.iw-home-band--white {
+  background-color: #ffffff;
+}
+
+.iw-home-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.iw-home-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.iw-home-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iw-color-accent);
+}
+
+.iw-home-title {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--iw-color-primary);
+}
+
+.iw-home-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  margin-bottom: 14px;
+  border-radius: 9999px;
+  background-color: rgba(35, 61, 50, 0.09);
+  color: var(--iw-color-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.iw-home-sub {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--iw-color-text-muted);
+}
+
+/* 5대 맞춤형 장학금 그리드 */
+.iw-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.iw-track-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid var(--iw-color-border);
+  box-shadow: var(--iw-shadow-sm);
+  transition:
+    transform var(--iw-duration-base) var(--iw-ease),
+    box-shadow var(--iw-duration-base) var(--iw-ease),
+    border-color var(--iw-duration-base) var(--iw-ease);
+}
+
+.iw-track-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(181, 137, 56, 0.5);
+  box-shadow: var(--iw-shadow-md);
+}
+
+.iw-track-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border-radius: 9999px;
+  background-color: var(--iw-color-accent-soft);
+  color: var(--iw-color-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.iw-track-name {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--iw-color-primary);
+  line-height: 1.35;
+}
+
+.iw-track-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--iw-color-text-muted);
+}
+
+/* 함께하기 2열 분할 카드 (후원 + 이사·협력위원 입회) */
+.iw-support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.iw-support-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 32px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid var(--iw-color-border);
+  box-shadow: var(--iw-shadow-sm);
+}
+
+.iw-support-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: var(--iw-color-accent-soft);
+  color: var(--iw-color-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.iw-support-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--iw-color-primary);
+}
+
+.iw-support-desc {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--iw-color-text-muted);
+}
+
+.iw-account-box {
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background-color: var(--iw-color-surface);
+  border: 1px solid var(--iw-color-border);
+  text-align: center;
+}
+
+.iw-account-box__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--iw-color-text-muted);
+  margin-bottom: 6px;
+}
+
+.iw-account-box__num {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--iw-color-primary);
+  letter-spacing: -0.01em;
+}
+
+.iw-account-box__holder {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--iw-color-accent);
+}
+
+.iw-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.iw-tier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background-color: var(--iw-color-surface);
+  border: 1px solid var(--iw-color-border);
+}
+
+.iw-tier-row strong {
+  font-size: 15px;
+  color: var(--iw-color-primary);
+}
+
+.iw-tier-row span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--iw-color-accent);
+}
+
+/* 입회 5단계 타임라인 (/26 함께하기 페이지 하단용) */
+.iw-join-section {
+  max-width: 1040px;
+  margin: 48px auto 0;
+  padding: 40px 36px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid var(--iw-color-border);
+  box-shadow: var(--iw-shadow-sm);
+  word-break: keep-all;
+}
+
+.iw-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 28px;
+}
+
+.iw-step-box {
+  padding: 16px 14px;
+  border-radius: 12px;
+  background-color: var(--iw-color-surface);
+  border: 1px solid var(--iw-color-border);
+  text-align: center;
+}
+
+.iw-step-box__num {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--iw-color-accent);
+}
+
+.iw-step-box__text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--iw-color-primary);
+}
+
+
 /* ==========================================================================
    05. Utility Classes
    ========================================================================== */
@@ -1246,19 +1575,36 @@ a.iw-apply-btn--outline:hover {
     font-size: 15.5px !important; /* [override] 모바일 본문 크기 최적화 */
   }
 
-  /* 섹션 3 모바일: 초상화 컨테이너 고정 높이(650px) 해제로 하단 219px 빈 공간 제거 */
+  /* 섹션 3 모바일: 밝은 헤리티지 톤 + 초상화 고정 높이 해제 */
   #text_w20261104f47a0b5d22a02 {
     padding: 26px 20px !important;
     margin-bottom: 20px;
   }
 
   #text_w20261104f47a0b5d22a02 .text_bg_color {
-    background-color: rgba(18, 28, 24, 0.94) !important; /* [override] 모바일 밝은 배경 위 높은 가독성 확보 */
+    background-color: #ffffff !important; /* [override] 모바일 밝은 에디토리얼 카드 유지 */
+  }
+
+  #text_w20261104f47a0b5d22a02 h6 span {
+    font-size: 21px !important;
   }
 
   #text_w20261104f47a0b5d22a02 p span,
   #text_w20261104f47a0b5d22a02 blockquote span {
-    font-size: 16px !important; /* [override] 모바일 추모 문구 크기 최적화 */
+    font-size: 15.5px !important; /* [override] 모바일 본문 크기 최적화 */
+  }
+
+  /* 메인 페이지 Stitch 신규 섹션 태블릿/모바일 그리드 */
+  .iw-tracks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .iw-support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iw-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #w20261104fd981dd5bf73d ._img_box.img_wrap._image_widget_lightbox {
@@ -1386,6 +1732,24 @@ a.iw-apply-btn--outline:hover {
 
   .iw-apply-btn {
     width: 100%;
+  }
+
+  .iw-home-band {
+    padding: 48px 16px;
+  }
+
+  .iw-tracks-grid,
+  .iw-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iw-support-card,
+  .iw-join-section {
+    padding: 26px 20px;
+  }
+
+  .iw-account-box__num {
+    font-size: 19px;
   }
 }
 
