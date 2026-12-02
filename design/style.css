@@ -332,8 +332,8 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 /* 히어로 상단 브랜드 라벨 & 듀얼 CTA 보강 (Stitch v2 반영) */
 #s20261102fc82371caca53 .text-wrap::before {
   content: 'WOOSAN SCHOLARSHIP · 양산';
-  display: inline-block;
-  margin-bottom: 16px;
+  display: table;
+  margin: 0 auto 16px;
   padding: 6px 16px;
   border-radius: 9999px;
   background-color: rgba(245, 195, 122, 0.18);
@@ -478,23 +478,26 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 }
 
 /* 상단 'OUR HERITAGE · 우산의 정신' 에디토리얼 라벨 */
-#text_w20261104f47a0b5d22a02 .text-table::before {
+#text_w20261104f47a0b5d22a02 .text-table > div::before {
   content: 'OUR HERITAGE · 우산의 정신';
   display: inline-block;
+  width: auto;
   margin-bottom: 14px;
   padding: 5px 14px;
   border-radius: 9999px;
-  background-color: var(--iw-color-accent-soft);
+  background-color: #f6f1e7;
   border: 1px solid rgba(181, 137, 56, 0.35);
-  color: var(--iw-color-accent);
+  color: #b58938;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 
 /* 제목 및 '우산(右山)' 강조 컬러: 딥 포레스트 그린 & 웜 골드 */
-#text_w20261104f47a0b5d22a02 h6 span {
-  color: var(--iw-color-primary) !important; /* [override] 밝은 카드 위 선명한 딥그린 제목 */
+#doz_body #text_w20261104f47a0b5d22a02 h6,
+#doz_body #text_w20261104f47a0b5d22a02 h6 span,
+#doz_body #text_w20261104f47a0b5d22a02 h6 strong {
+  color: #233d32 !important; /* [override] 밝은 카드 위 선명한 딥그린 제목 강제 */
   font-size: 26px !important;
   letter-spacing: -0.02em !important;
 }
