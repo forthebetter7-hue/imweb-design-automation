@@ -16,7 +16,7 @@
 (function (window, document) {
   'use strict';
 
-  const SCRIPT_VERSION = '20261202-v3';
+  const SCRIPT_VERSION = '20261202-v4';
   if (window.__IW_CUSTOM_INIT_VER__ === SCRIPT_VERSION) {
     return;
   }
@@ -616,9 +616,9 @@
       '          <h3 class="iw-support-title">이사 · 협력위원 입회 안내</h3>' +
       '          <p class="iw-support-desc">뜻을 함께하는 누구나 참여할 수 있는 우리 모두의 장학회입니다.</p>' +
       '          <div class="iw-tier-list">' +
-      '            <div class="iw-tier-row"><strong>위촉직 자문위원</strong><span>연 50만 원</span></div>' +
-      '            <div class="iw-tier-row"><strong>이사</strong><span>연 30만 원</span></div>' +
-      '            <div class="iw-tier-row"><strong>협력위원</strong><span>연 12만 원</span></div>' +
+      '            <div class="iw-tier-row"><strong>위촉직 자문위원</strong></div>' +
+      '            <div class="iw-tier-row"><strong>이사</strong></div>' +
+      '            <div class="iw-tier-row"><strong>협력위원</strong></div>' +
       '          </div>' +
       '        </div>' +
       '        <a href="/26" class="iw-apply-btn iw-apply-btn--outline" style="width:100%;">입회 절차 및 후원 자세히 보기 →</a>' +
