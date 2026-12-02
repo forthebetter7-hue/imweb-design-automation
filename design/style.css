@@ -329,6 +329,21 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   ) !important; /* [override] 밝은 배경 위 텍스트·버튼 대비 강화 */
 }
 
+/* 히어로 상단 브랜드 라벨 & 듀얼 CTA 보강 (Stitch v2 반영) */
+#s20261102fc82371caca53 .text-wrap::before {
+  content: 'WOOSAN SCHOLARSHIP · 양산';
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background-color: rgba(245, 195, 122, 0.18);
+  border: 1px solid rgba(245, 195, 122, 0.55);
+  color: #f5c37a;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 /* 히어로 제목 미세 음영으로 가독성 보강 */
 #s20261102fc82371caca53 .text-wrap h2 {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
@@ -435,10 +450,12 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
   border-bottom: 1px solid var(--iw-color-border);
 }
 
+#s20261104b68645452c570 .section_bg,
 #s20261104b68645452c570 .section_bg_img,
 #s20261104b68645452c570 .section_bg_color {
-  background-image: none !important; /* [override] 어두운 흑백 산 배경 대신 밝은 헤리티지 톤 적용 */
-  background-color: var(--iw-color-surface) !important;
+  background-image: none !important; /* [override] 어두운 흑백 산 배경(.section_bg) 제거 */
+  background-color: #faf9f5 !important;
+  filter: none !important;
 }
 
 #text_w20261104f47a0b5d22a02,
@@ -495,24 +512,30 @@ body.iw-is-scrolled #s202611029b88e86987ff3 {
 }
 
 /* 과도한 자간(letter-spacing: 3px) 완화 및 밝은 배경용 딥 차콜 본문 */
-#text_w20261104f47a0b5d22a02 p,
-#text_w20261104f47a0b5d22a02 blockquote,
-#text_w20261104f47a0b5d22a02 blockquote p {
+#doz_body #text_w20261104f47a0b5d22a02 p,
+#doz_body #text_w20261104f47a0b5d22a02 blockquote,
+#doz_body #text_w20261104f47a0b5d22a02 blockquote p {
   line-height: 1.8 !important;
-  color: var(--iw-color-text) !important;
+  color: #1c2420 !important;
 }
 
-#text_w20261104f47a0b5d22a02 p span,
-#text_w20261104f47a0b5d22a02 blockquote span {
-  color: var(--iw-color-text) !important; /* [override] 화이트 카드 위 고대비 차콜 텍스트 */
+#doz_body #text_w20261104f47a0b5d22a02 p span,
+#doz_body #text_w20261104f47a0b5d22a02 p strong,
+#doz_body #text_w20261104f47a0b5d22a02 blockquote span {
+  color: #1c2420 !important; /* [override] 화이트 카드 위 인라인 연베이지(#d9c5b4)를 선명한 차콜로 덮어쓰기 */
   letter-spacing: -0.015em !important; /* [override] 인라인 letter-spacing: 3px 완화 */
   font-size: 18px !important; /* [override] 데스크톱 장문 가독성 최적화 */
 }
 
-#text_w20261104f47a0b5d22a02 blockquote span {
-  color: var(--iw-color-primary) !important;
-  font-weight: 600;
+#doz_body #text_w20261104f47a0b5d22a02 blockquote span {
+  color: #233d32 !important;
+  font-weight: 600 !important;
   font-size: 20px !important;
+}
+
+#doz_body #text_w20261104f47a0b5d22a02 p span[style*='255, 124, 1'],
+#doz_body #text_w20261104f47a0b5d22a02 p span[style*='255, 124, 1'] strong {
+  color: #b58938 !important; /* [override] '우산(右山)' 브랜드 골드 강조 유지 */
 }
 
 /* 인물 초상화 프레임 정돈 (실제 기존 사진 3a59de8c537cc.png 유지) */
@@ -1259,13 +1282,13 @@ a.iw-apply-btn--outline:hover {
 }
 
 .iw-home-band--ivory {
-  background-color: var(--iw-color-surface);
-  border-top: 1px solid var(--iw-color-border);
-  border-bottom: 1px solid var(--iw-color-border);
+  background-color: #faf9f5 !important; /* [override] 웜 아이보리 밴드 강제 적용 */
+  border-top: 1px solid #e5e2da !important;
+  border-bottom: 1px solid #e5e2da !important;
 }
 
 .iw-home-band--white {
-  background-color: #ffffff;
+  background-color: #ffffff !important;
 }
 
 .iw-home-inner {
@@ -1328,11 +1351,11 @@ a.iw-apply-btn--outline:hover {
 .iw-track-card {
   display: flex;
   flex-direction: column;
-  padding: 24px 20px;
-  border-radius: 16px;
-  background-color: #ffffff;
-  border: 1px solid var(--iw-color-border);
-  box-shadow: var(--iw-shadow-sm);
+  padding: 24px 20px !important;
+  border-radius: 16px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e2da !important;
+  box-shadow: 0 2px 10px rgba(24, 34, 30, 0.06) !important;
   transition:
     transform var(--iw-duration-base) var(--iw-ease),
     box-shadow var(--iw-duration-base) var(--iw-ease),
@@ -1385,11 +1408,11 @@ a.iw-apply-btn--outline:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 36px 32px;
-  border-radius: 20px;
-  background-color: #ffffff;
-  border: 1px solid var(--iw-color-border);
-  box-shadow: var(--iw-shadow-sm);
+  padding: 36px 32px !important;
+  border-radius: 20px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e2da !important;
+  box-shadow: 0 2px 10px rgba(24, 34, 30, 0.06) !important;
 }
 
 .iw-support-tag {
@@ -1463,32 +1486,32 @@ a.iw-apply-btn--outline:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 16px;
-  border-radius: 12px;
-  background-color: var(--iw-color-surface);
-  border: 1px solid var(--iw-color-border);
+  padding: 13px 16px !important;
+  border-radius: 12px !important;
+  background-color: #faf9f5 !important;
+  border: 1px solid #e5e2da !important;
 }
 
 .iw-tier-row strong {
   font-size: 15px;
-  color: var(--iw-color-primary);
+  color: #233d32 !important;
 }
 
 .iw-tier-row span {
   font-size: 14px;
   font-weight: 700;
-  color: var(--iw-color-accent);
+  color: #b58938 !important;
 }
 
 /* 입회 5단계 타임라인 (/26 함께하기 페이지 하단용) */
 .iw-join-section {
   max-width: 1040px;
   margin: 48px auto 0;
-  padding: 40px 36px;
-  border-radius: 20px;
-  background-color: #ffffff;
-  border: 1px solid var(--iw-color-border);
-  box-shadow: var(--iw-shadow-sm);
+  padding: 40px 36px !important;
+  border-radius: 20px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e2da !important;
+  box-shadow: 0 2px 10px rgba(24, 34, 30, 0.06) !important;
   word-break: keep-all;
 }
 
@@ -1500,10 +1523,10 @@ a.iw-apply-btn--outline:hover {
 }
 
 .iw-step-box {
-  padding: 16px 14px;
-  border-radius: 12px;
-  background-color: var(--iw-color-surface);
-  border: 1px solid var(--iw-color-border);
+  padding: 16px 14px !important;
+  border-radius: 12px !important;
+  background-color: #faf9f5 !important;
+  border: 1px solid #e5e2da !important;
   text-align: center;
 }
 
