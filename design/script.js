@@ -16,7 +16,7 @@
 (function (window, document) {
   'use strict';
 
-  const SCRIPT_VERSION = '20261202-v2';
+  const SCRIPT_VERSION = '20261202-v3';
   if (window.__IW_CUSTOM_INIT_VER__ === SCRIPT_VERSION) {
     return;
   }
@@ -439,11 +439,10 @@
   }
 
   /**
-   * 모듈 I: 메인 페이지 Stitch 2차 확정 섹션 자동 렌더링
-   * - 5대 맞춤형 장학금 체계 (시행세칙 기준)
-   * - 제2회 우산 문화예술제 · 미술 경연대회 하이라이트 배너
-   * - 함께하기 (후원 계좌 복사 + 이사·협력위원 입회 안내)
-   * ※ 가상 통계·'재단' 표기·미확인 상금/장소 없이 공식 사실만 반영
+   * 모듈 I: 메인 페이지 Stitch 2차 확정 전체 레이아웃(#iw-home-v2) 통합 렌더링
+   * - 기존 구버전 아임웹 메인 섹션(히어로~하단띠)을 숨기고 하나의 Heritage & Horizon 톤으로 통일
+   * - 기존 홈페이지의 실제 히어로 배경 사진 및 윤현진 선생 실제 초상화 사진을 그대로 추출해 사용
+   * ※ 가상 통계·'재단' 표기·미확인 상금/장소·미확인 영수증 배지 전면 배제
    */
   function initHomeStitchSections() {
     const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
@@ -451,15 +450,109 @@
       return;
     }
 
-    const programSection = document.querySelector('#s202611024bad952154152');
-    if (!programSection || document.querySelector('#iw-home-tracks')) {
+    const legacyHero = document.querySelector('#s20261102fc82371caca53');
+    if (!legacyHero || document.querySelector('#iw-home-v2')) {
       return;
     }
 
-    const wrapper = document.createElement('div');
-    wrapper.id = 'iw-home-stitch-sections';
-    wrapper.innerHTML =
-      /* 1) 5대 맞춤형 장학금 체계 */
+    // 1) 기존 홈페이지의 실제 사진 자산 추출
+    const portraitEl = document.querySelector('#img_w20261104fd981dd5bf73d');
+    const portraitSrc =
+      (portraitEl && (portraitEl.getAttribute('src') || portraitEl.getAttribute('data-src'))) ||
+      '';
+
+    let heroBgStyle = '';
+    const legacySlide = document.querySelector('#s20261102fc82371caca53 .owl-item .item');
+    if (legacySlide) {
+      const bg = window.getComputedStyle(legacySlide).backgroundImage;
+      if (bg && bg !== 'none') {
+        heroBgStyle = ' style="background-image:' + bg.replace(/"/g, "'") + ';"';
+      }
+    }
+
+    const portraitHtml = portraitSrc
+      ? '<div class="iw-v2-heritage__portrait"><img src="' +
+        portraitSrc +
+        '" alt="우산(右山) 윤현진 선생 초상" loading="lazy" /></div>'
+      : '';
+
+    const container = document.createElement('div');
+    container.id = 'iw-home-v2';
+    container.innerHTML =
+      /* 1) Editorial Hero */
+      '<section class="iw-v2-hero"' +
+      heroBgStyle +
+      ' aria-label="우산장학회 메인 히어로">' +
+      '  <div class="iw-v2-hero__inner">' +
+      '    <span class="iw-v2-hero__eyebrow">WOOSAN SCHOLARSHIP · 양산</span>' +
+      '    <h1 class="iw-v2-hero__title">양산의 내일을 여는<br />열린 장학 플랫폼</h1>' +
+      '    <p class="iw-v2-hero__sub">' +
+      '      우산(右山) 윤현진 선생의 나눔과 배려 정신을 이어,<br />' +
+      '      양산의 모든 학생들이 꿈을 펼칠 수 있도록 장학·문화예술·사회공헌의 든든한 그늘이 됩니다.' +
+      '    </p>' +
+      '    <div class="iw-v2-hero__actions">' +
+      '      <a href="#iw-v2-programs" class="iw-v2-btn-gold" data-iw-smooth>주요 사업 살펴보기 →</a>' +
+      '      <a href="/recommendation" class="iw-v2-btn-ghost">장학생 추천하기</a>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>' +
+      /* 2) Heritage & Spirit Section (우산 윤현진 실제 사진 + 공식 소개) */
+      '<section class="iw-home-band iw-home-band--ivory" aria-label="우산 윤현진 선생의 정신">' +
+      '  <div class="iw-home-inner">' +
+      '    <div class="iw-v2-heritage">' +
+      '      <div class="iw-v2-heritage__card">' +
+      '        <span class="iw-v2-heritage__tag">OUR HERITAGE · 우산의 정신</span>' +
+      '        <h2 class="iw-v2-heritage__title">우산(右山) 윤현진 (1892~1921)</h2>' +
+      '        <blockquote class="iw-v2-heritage__quote">"독립이 오기 전엔 내 뼈를 고국에 묻지 말라."</blockquote>' +
+      '        <p class="iw-v2-heritage__body">' +
+      '          양산이 낳은 독립운동가 <strong>우산(右山) 윤현진</strong> 선생은 대한민국 임시정부 초대 재무차장으로 헌신하며 나라 사랑과 나눔의 삶을 실천하셨습니다.<br /><br />' +
+      '          우산장학회는 선생의 배려와 나눔 정신을 오늘의 시대에 맞게 계승하여, 뜻을 함께하는 누구나 참여할 수 있는 <strong>우리 모두의 열린 장학회</strong>로서 양산의 미래 인재를 키워 나갑니다.' +
+      '        </p>' +
+      '      </div>' +
+      portraitHtml +
+      '    </div>' +
+      '  </div>' +
+      '</section>' +
+      /* 3) Core Programs 3-Column Hub */
+      '<section id="iw-v2-programs" class="iw-home-band iw-home-band--white" aria-label="우산장학회 주요 사업">' +
+      '  <div class="iw-home-inner">' +
+      '    <div class="iw-home-header">' +
+      '      <span class="iw-home-eyebrow">CORE INITIATIVES</span>' +
+      '      <h2 class="iw-home-title">미래 인재를 키우는 주요 사업</h2>' +
+      '      <p class="iw-home-sub">양산의 학생들이 경제적 여건과 상관없이 온전히 꿈에 전념할 수 있도록 다각도로 지원합니다.</p>' +
+      '    </div>' +
+      '    <div class="iw-v2-programs">' +
+      '      <a href="/Standard" class="iw-v2-program-card">' +
+      '        <div>' +
+      '          <div class="iw-v2-program-card__top"><span class="iw-v2-program-card__icon" aria-hidden="true">🎓</span></div>' +
+      '          <h3 class="iw-v2-program-card__title">맞춤형 장학금</h3>' +
+      '          <p class="iw-v2-program-card__desc">5대 장학 체계로 학업·특기·꿈드림·미래인재 학생을 체계적으로 지원합니다.</p>' +
+      '          <div class="iw-v2-program-card__tags"><span class="iw-v2-program-card__tag">#성적우수</span><span class="iw-v2-program-card__tag">#특기장학</span><span class="iw-v2-program-card__tag">#꿈드림지원</span></div>' +
+      '        </div>' +
+      '        <span class="iw-v2-program-card__link">자세히 보기 →</span>' +
+      '      </a>' +
+      '      <a href="/Deluxe" class="iw-v2-program-card">' +
+      '        <div>' +
+      '          <div class="iw-v2-program-card__top"><span class="iw-v2-program-card__icon iw-v2-program-card__icon--gold" aria-hidden="true">🎨</span><span class="iw-v2-program-card__badge">제2회 COMING SOON</span></div>' +
+      '          <h3 class="iw-v2-program-card__title">우산 문화예술제</h3>' +
+      '          <p class="iw-v2-program-card__desc">지역 청소년과 시민이 예술로 소통하고 재능을 마음껏 펼치는 열린 무대입니다.</p>' +
+      '          <div class="iw-v2-program-card__tags"><span class="iw-v2-program-card__tag">#미술경연대회</span><span class="iw-v2-program-card__tag">#청소년예술</span><span class="iw-v2-program-card__tag">#문화나눔</span></div>' +
+      '        </div>' +
+      '        <span class="iw-v2-program-card__link">안내 보기 →</span>' +
+      '      </a>' +
+      '      <a href="/PremireDeluxe" class="iw-v2-program-card">' +
+      '        <div>' +
+      '          <div class="iw-v2-program-card__top"><span class="iw-v2-program-card__icon" aria-hidden="true">🤝</span></div>' +
+      '          <h3 class="iw-v2-program-card__title">사회공헌 사업</h3>' +
+      '          <p class="iw-v2-program-card__desc">지역사회와 이웃의 삶에 따뜻한 온기를 나누며 함께 성장하는 연대 활동입니다.</p>' +
+      '          <div class="iw-v2-program-card__tags"><span class="iw-v2-program-card__tag">#지역연대</span><span class="iw-v2-program-card__tag">#온기나눔</span><span class="iw-v2-program-card__tag">#결연활동</span></div>' +
+      '        </div>' +
+      '        <span class="iw-v2-program-card__link">자세히 보기 →</span>' +
+      '      </a>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>' +
+      /* 4) 5대 맞춤형 장학금 체계 */
       '<section id="iw-home-tracks" class="iw-home-band iw-home-band--ivory" aria-label="5대 맞춤형 장학금 체계">' +
       '  <div class="iw-home-inner">' +
       '    <div class="iw-home-header">' +
@@ -477,10 +570,10 @@
       '    </div>' +
       '  </div>' +
       '</section>' +
-      /* 2) 제2회 우산 문화예술제 · 미술 경연대회 배너 */
+      /* 5) 제2회 우산 문화예술제 · 미술 경연대회 배너 */
       '<section class="iw-home-band iw-home-band--white" aria-label="제2회 우산 문화예술제 안내">' +
       '  <div class="iw-home-inner">' +
-      '    <div class="iw-festival-banner" style="margin-bottom:0;">' +
+      '    <div class="iw-festival-banner" style="margin-bottom:0; max-width:100%;">' +
       '      <span class="iw-festival-badge">2ND WOOSAN ARTS FESTIVAL · COMING SOON</span>' +
       '      <h2 class="iw-festival-title">제2회 우산 문화예술제 · 미술 경연대회가 곧 찾아옵니다</h2>' +
       '      <p class="iw-festival-desc">제1회의 따뜻한 울림을 이어, 양산의 청소년과 시민이 예술로 소통하는 <strong>미술 경연대회</strong>를 정성껏 준비하고 있습니다.</p>' +
@@ -496,7 +589,7 @@
       '    </div>' +
       '  </div>' +
       '</section>' +
-      /* 3) 함께하기 (후원 계좌 복사 + 이사·협력위원 입회 안내) */
+      /* 6) 함께하기 (후원 계좌 복사 + 이사·협력위원 입회 안내) */
       '<section class="iw-home-band iw-home-band--ivory" aria-label="후원 및 위원 입회 안내">' +
       '  <div class="iw-home-inner">' +
       '    <div class="iw-home-header">' +
@@ -534,10 +627,23 @@
       '  </div>' +
       '</section>';
 
-    programSection.insertAdjacentElement('afterend', wrapper);
+    legacyHero.insertAdjacentElement('beforebegin', container);
+    document.body.classList.add('iw-home-v2-active');
+
+    // 부드러운 앵커 스크롤 (주요 사업 살펴보기 →)
+    const smoothLink = container.querySelector('a[href="#iw-v2-programs"]');
+    if (smoothLink) {
+      smoothLink.addEventListener('click', function (event) {
+        const target = document.querySelector('#iw-v2-programs');
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    }
 
     // 메인 페이지 계좌 복사 버튼 동작 연결
-    const homeCopyBtn = wrapper.querySelector('[data-iw-copy]');
+    const homeCopyBtn = container.querySelector('[data-iw-copy]');
     if (homeCopyBtn) {
       homeCopyBtn.addEventListener('click', function () {
         const account = homeCopyBtn.getAttribute('data-iw-copy');
