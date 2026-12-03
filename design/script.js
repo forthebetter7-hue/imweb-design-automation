@@ -498,10 +498,10 @@
       return;
     }
 
-    // 근본 해결(코드 위젯)로 #iw-home-v2가 이미 HTML에 존재하면 인터랙션만 즉시 연결
+    // 근본 해결(코드 위젯 1~3 분할 포함)로 #iw-home-v2가 이미 HTML에 존재하면 문서 전체 인터랙션 연결
     const existingNative = document.querySelector('#iw-home-v2');
     if (existingNative) {
-      bindHomeV2Interactions(existingNative);
+      bindHomeV2Interactions(document);
       return;
     }
 
