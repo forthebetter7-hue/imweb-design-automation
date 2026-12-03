@@ -84,7 +84,6 @@
     // 정적·동적 쇼핑/호텔 잔재 노드 제거
     const removeSelectors = [
       '#doz_header_wrap .login_btn_item .tooltip',
-      '#s202611029de840ff9e3b3',
       '#w20261102a6c2bc228966d',
       'magnet-shell[data-manifest-url*="fo-shopping"]',
       'fo-shopping-add-to-cart',

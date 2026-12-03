@@ -259,8 +259,7 @@
   display: none !important; /* [override] 장학회 성격에 맞지 않는 포인트 배지 숨김 */
 }
 
-/* 호텔 데모 갤러리(/PremireDeluxe), 비회원 예약·주문조회, 쇼핑 장바구니 모듈 완전 차단 */
-#s202611029de840ff9e3b3,
+/* 호텔 데모 갤러리 위젯(/PremireDeluxe), 비회원 예약·주문조회, 쇼핑 장바구니 모듈 차단 */
 #w20261102a6c2bc228966d,
 .modal_article.login .non_btn,
 .modal_article.login a[onclick*='openGuestLogin'],
