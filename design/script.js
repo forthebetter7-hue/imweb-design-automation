@@ -16,7 +16,7 @@
 (function (window, document) {
   'use strict';
 
-  const SCRIPT_VERSION = '20261203-v5';
+  const SCRIPT_VERSION = '20261203-v6';
   if (window.__IW_CUSTOM_INIT_VER__ === SCRIPT_VERSION) {
     return;
   }
@@ -410,6 +410,11 @@
       return;
     }
 
+    // 네이티브 코드 위젯(sub-festival.html)에 배너가 이미 있으면 중복 삽입하지 않음
+    if (document.querySelector('[data-iw-native-festival="true"]')) {
+      return;
+    }
+
     const bodySection = document.querySelector('#s20261102043323ce0802a .inside');
     if (!bodySection || bodySection.querySelector('.iw-festival-banner')) {
       return;
@@ -692,15 +697,17 @@
       return;
     }
 
-    // 기존 /Deluxe 본문 섹션 숨김 (헤더·푸터는 그대로 유지)
-    ['#s202611024132ac6e3cfba', '#s20261102043323ce0802a', '#s20261102d143a50262b5a'].forEach(
-      function (selector) {
-        const el = document.querySelector(selector);
-        if (el) {
-          el.style.display = 'none';
-        }
-      }
-    );
+    // 기존 /Deluxe 본문 및 네이티브 코드 위젯 섹션 숨김 (헤더·푸터는 그대로 유지)
+    [
+      '#s202611024132ac6e3cfba',
+      '#s20261102043323ce0802a',
+      '#s20261102d143a50262b5a',
+      '.iw-home-v2-part',
+    ].forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (el) {
+        el.style.display = 'none';
+      });
+    });
 
     const footerWrap = document.querySelector('#doz_footer_wrap');
     const applySection = document.createElement('section');
