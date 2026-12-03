@@ -1,0 +1,247 @@
+<!-- ==========================================================================
+     우산장학회 메인 페이지 완성 HTML 코드 위젯 (design/home-widget.html)
+     --------------------------------------------------------------------------
+     사용 방법 (아임웹 디자인 모드 · 근본 해결 / FOUC 0%):
+       1. 아임웹 디자인 모드 > 메인 페이지에서 기존 구버전 섹션들을 삭제합니다.
+       2. 새 섹션을 추가하고 섹션 설정에서 [좌우 여백 없음 / 전체 폭(100%)]을 선택합니다.
+       3. 섹션 안에 [코드 위젯] 1개를 추가하고, 아래 HTML 전체를 복사해 붙여넣습니다.
+       4. 저장 및 게시하면 0.00초에 번쩍임 없이 새 메인 페이지가 바로 표시됩니다.
+     ========================================================================== -->
+
+<div id="iw-home-v2" data-iw-native-widget="true">
+  <!-- 1) Editorial Hero -->
+  <section
+    class="iw-v2-hero"
+    style="background-image: url('https://cdn.imweb.me/thumbnail/20261102/3f4d1f3c2cda85de.png');"
+    aria-label="우산장학회 메인 히어로"
+  >
+    <div class="iw-v2-hero__inner">
+      <span class="iw-v2-hero__eyebrow">WOOSAN SCHOLARSHIP · 양산</span>
+      <h1 class="iw-v2-hero__title">양산의 내일을 여는<br />열린 장학 플랫폼</h1>
+      <p class="iw-v2-hero__sub">
+        우산(右山) 윤현진 선생의 나눔과 배려 정신을 이어,<br />
+        양산의 모든 학생들이 꿈을 펼칠 수 있도록 장학·문화예술·사회공헌의 든든한 그늘이 됩니다.
+      </p>
+      <div class="iw-v2-hero__actions">
+        <a href="#iw-v2-programs" class="iw-v2-btn-gold" data-iw-smooth>주요 사업 살펴보기 →</a>
+        <a href="/recommendation" class="iw-v2-btn-ghost">장학생 추천하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) Heritage & Spirit Section (우산 윤현진 실제 사진 + 공식 소개) -->
+  <section class="iw-home-band iw-home-band--ivory" aria-label="우산 윤현진 선생의 정신">
+    <div class="iw-home-inner">
+      <div class="iw-v2-heritage">
+        <div class="iw-v2-heritage__card">
+          <span class="iw-v2-heritage__tag">OUR HERITAGE · 우산의 정신</span>
+          <h2 class="iw-v2-heritage__title">우산(右山) 윤현진 (1892~1921)</h2>
+          <blockquote class="iw-v2-heritage__quote">
+            "독립이 오기 전엔 내 뼈를 고국에 묻지 말라."
+          </blockquote>
+          <p class="iw-v2-heritage__body">
+            양산이 낳은 독립운동가 <strong>우산(右山) 윤현진</strong> 선생은 대한민국 임시정부 초대
+            재무차장으로 헌신하며 나라 사랑과 나눔의 삶을 실천하셨습니다.<br /><br />
+            우산장학회는 선생의 배려와 나눔 정신을 오늘의 시대에 맞게 계승하여, 뜻을 함께하는 누구나
+            참여할 수 있는 <strong>우리 모두의 열린 장학회</strong>로서 양산의 미래 인재를 키워
+            나갑니다.
+          </p>
+        </div>
+        <div class="iw-v2-heritage__portrait">
+          <img
+            src="https://cdn.imweb.me/thumbnail/20261105/3a59de8c537cc.png"
+            alt="우산(右山) 윤현진 선생 초상"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Core Programs 3-Column Hub -->
+  <section id="iw-v2-programs" class="iw-home-band iw-home-band--white" aria-label="우산장학회 주요 사업">
+    <div class="iw-home-inner">
+      <div class="iw-home-header">
+        <span class="iw-home-eyebrow">CORE INITIATIVES</span>
+        <h2 class="iw-home-title">미래 인재를 키우는 주요 사업</h2>
+        <p class="iw-home-sub">
+          양산의 학생들이 경제적 여건과 상관없이 온전히 꿈에 전념할 수 있도록 다각도로 지원합니다.
+        </p>
+      </div>
+      <div class="iw-v2-programs">
+        <a href="/Standard" class="iw-v2-program-card">
+          <div>
+            <div class="iw-v2-program-card__top">
+              <span class="iw-v2-program-card__icon" aria-hidden="true">🎓</span>
+            </div>
+            <h3 class="iw-v2-program-card__title">맞춤형 장학금</h3>
+            <p class="iw-v2-program-card__desc">
+              5대 장학 체계로 학업·특기·꿈드림·미래인재 학생을 체계적으로 지원합니다.
+            </p>
+            <div class="iw-v2-program-card__tags">
+              <span class="iw-v2-program-card__tag">#성적우수</span>
+              <span class="iw-v2-program-card__tag">#특기장학</span>
+              <span class="iw-v2-program-card__tag">#꿈드림지원</span>
+            </div>
+          </div>
+          <span class="iw-v2-program-card__link">자세히 보기 →</span>
+        </a>
+
+        <a href="/Deluxe" class="iw-v2-program-card">
+          <div>
+            <div class="iw-v2-program-card__top">
+              <span class="iw-v2-program-card__icon iw-v2-program-card__icon--gold" aria-hidden="true">🎨</span>
+              <span class="iw-v2-program-card__badge">제2회 COMING SOON</span>
+            </div>
+            <h3 class="iw-v2-program-card__title">우산 문화예술제</h3>
+            <p class="iw-v2-program-card__desc">
+              지역 청소년과 시민이 예술로 소통하고 재능을 마음껏 펼치는 열린 무대입니다.
+            </p>
+            <div class="iw-v2-program-card__tags">
+              <span class="iw-v2-program-card__tag">#미술경연대회</span>
+              <span class="iw-v2-program-card__tag">#청소년예술</span>
+              <span class="iw-v2-program-card__tag">#문화나눔</span>
+            </div>
+          </div>
+          <span class="iw-v2-program-card__link">안내 보기 →</span>
+        </a>
+
+        <a href="/PremireDeluxe" class="iw-v2-program-card">
+          <div>
+            <div class="iw-v2-program-card__top">
+              <span class="iw-v2-program-card__icon" aria-hidden="true">🤝</span>
+            </div>
+            <h3 class="iw-v2-program-card__title">사회공헌 사업</h3>
+            <p class="iw-v2-program-card__desc">
+              지역사회와 이웃의 삶에 따뜻한 온기를 나누며 함께 성장하는 연대 활동입니다.
+            </p>
+            <div class="iw-v2-program-card__tags">
+              <span class="iw-v2-program-card__tag">#지역연대</span>
+              <span class="iw-v2-program-card__tag">#온기나눔</span>
+              <span class="iw-v2-program-card__tag">#결연활동</span>
+            </div>
+          </div>
+          <span class="iw-v2-program-card__link">자세히 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) 5대 맞춤형 장학금 체계 -->
+  <section id="iw-home-tracks" class="iw-home-band iw-home-band--ivory" aria-label="5대 맞춤형 장학금 체계">
+    <div class="iw-home-inner">
+      <div class="iw-home-header">
+        <span class="iw-home-eyebrow">SCHOLARSHIP TRACKS</span>
+        <h2 class="iw-home-title">5대 맞춤형 장학금 체계</h2>
+        <span class="iw-home-badge">양산시 3년 이상 거주 학생 · 매년 2월 정기 선발</span>
+        <p class="iw-home-sub">
+          시행세칙에 따라 등록금·교재비·생활비까지 사각지대 없이 지원하며, 양산의 모든 학생들이
+          꿈에 집중할 수 있도록 돕습니다.
+        </p>
+      </div>
+      <div class="iw-tracks-grid">
+        <article class="iw-track-card">
+          <span class="iw-track-num">01</span>
+          <h3 class="iw-track-name">학업성적 우수</h3>
+          <p class="iw-track-desc">품행이 단정하고 학업성적이 우수한 양산 관내 중·고·대학생 지원</p>
+        </article>
+        <article class="iw-track-card">
+          <span class="iw-track-num">02</span>
+          <h3 class="iw-track-name">특기 장학금</h3>
+          <p class="iw-track-desc">문화·예술·체육·과학·기능 분야 광역시·도 이상 1위(전국 3위 이상) 입상자</p>
+        </article>
+        <article class="iw-track-card">
+          <span class="iw-track-num">03</span>
+          <h3 class="iw-track-name">꿈드림 장학금</h3>
+          <p class="iw-track-desc">가정형편으로 수학이 곤란한 기초수급·차상위·한부모·무주택 가정 학생</p>
+        </article>
+        <article class="iw-track-card">
+          <span class="iw-track-num">04</span>
+          <h3 class="iw-track-name">미래인재육성</h3>
+          <p class="iw-track-desc">우수한 학업 역량을 갖춘 고등학교 1학년 재학생 및 4년제 대학 입학예정자</p>
+        </article>
+        <article class="iw-track-card">
+          <span class="iw-track-num">05</span>
+          <h3 class="iw-track-name">기타 장학금</h3>
+          <p class="iw-track-desc">유관단체 추천, 조손가정, 지역사회에 헌신·봉사하거나 의로운 일을 한 학생</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) 제2회 우산 문화예술제 · 미술 경연대회 배너 -->
+  <section class="iw-home-band iw-home-band--white" aria-label="제2회 우산 문화예술제 안내">
+    <div class="iw-home-inner">
+      <div class="iw-festival-banner" style="margin-bottom: 0; max-width: 100%;">
+        <span class="iw-festival-badge">2ND WOOSAN ARTS FESTIVAL · COMING SOON</span>
+        <h2 class="iw-festival-title">제2회 우산 문화예술제 · 미술 경연대회가 곧 찾아옵니다</h2>
+        <p class="iw-festival-desc">
+          제1회의 따뜻한 울림을 이어, 양산의 청소년과 시민이 예술로 소통하는
+          <strong>미술 경연대회</strong>를 정성껏 준비하고 있습니다.
+        </p>
+        <div class="iw-festival-meta">
+          <span class="iw-festival-pill">분야 · 미술 경연대회</span>
+          <span class="iw-festival-pill">일정 · 추후 공지 (미정)</span>
+          <span class="iw-festival-pill">장소 · 추후 공지 (미정)</span>
+        </div>
+        <div class="iw-festival-actions">
+          <a href="/Deluxe?apply=festival2" class="iw-festival-cta">참가신청 안내 보기 →</a>
+          <span class="iw-festival-subnote">세부 일정 확정 시 열린마당 및 본 페이지를 통해 공지</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) 함께하기 (후원 계좌 복사 + 이사·협력위원 입회 안내) -->
+  <section class="iw-home-band iw-home-band--ivory" aria-label="후원 및 위원 입회 안내">
+    <div class="iw-home-inner">
+      <div class="iw-home-header">
+        <span class="iw-home-eyebrow">TOGETHER WITH WOOSAN</span>
+        <h2 class="iw-home-title">함께 만드는 양산의 내일, 우산장학회와 동행해 주세요</h2>
+      </div>
+      <div class="iw-support-grid">
+        <article class="iw-support-card">
+          <div>
+            <span class="iw-support-tag">장학기금 후원</span>
+            <h3 class="iw-support-title">후원으로 함께하기</h3>
+            <p class="iw-support-desc">
+              보내주신 정성은 양산의 미래 인재를 위한 장학금과 문화예술·사회공헌 사업에 투명하게
+              사용됩니다.
+            </p>
+            <div class="iw-account-box">
+              <span class="iw-account-box__label">우산장학회 공식 후원 계좌</span>
+              <strong class="iw-account-box__num">산림조합 807-15-0001362</strong>
+              <span class="iw-account-box__holder">예금주: 우산장학회</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="iw-copy-btn"
+            data-iw-copy="807-15-0001362"
+            style="width: 100%;"
+          >
+            계좌번호 복사
+          </button>
+        </article>
+
+        <article class="iw-support-card">
+          <div>
+            <span class="iw-support-tag">열린 참여</span>
+            <h3 class="iw-support-title">이사 · 협력위원 입회 안내</h3>
+            <p class="iw-support-desc">
+              뜻을 함께하는 누구나 참여할 수 있는 우리 모두의 장학회입니다.
+            </p>
+            <div class="iw-tier-list">
+              <div class="iw-tier-row"><strong>위촉직 자문위원</strong></div>
+              <div class="iw-tier-row"><strong>이사</strong></div>
+              <div class="iw-tier-row"><strong>협력위원</strong></div>
+            </div>
+          </div>
+          <a href="/26" class="iw-apply-btn iw-apply-btn--outline" style="width: 100%;">
+            입회 절차 및 후원 자세히 보기 →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>

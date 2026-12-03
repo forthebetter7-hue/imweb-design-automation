@@ -16,7 +16,7 @@
 (function (window, document) {
   'use strict';
 
-  const SCRIPT_VERSION = '20261202-v4';
+  const SCRIPT_VERSION = '20261203-v5';
   if (window.__IW_CUSTOM_INIT_VER__ === SCRIPT_VERSION) {
     return;
   }
@@ -444,14 +444,69 @@
    * - 기존 홈페이지의 실제 히어로 배경 사진 및 윤현진 선생 실제 초상화 사진을 그대로 추출해 사용
    * ※ 가상 통계·'재단' 표기·미확인 상금/장소·미확인 영수증 배지 전면 배제
    */
+  function bindHomeV2Interactions(container) {
+    if (!container || container.getAttribute('data-iw-bound') === 'true') {
+      return;
+    }
+    container.setAttribute('data-iw-bound', 'true');
+
+    // 부드러운 앵커 스크롤 (주요 사업 살펴보기 →)
+    const smoothLink = container.querySelector('a[href="#iw-v2-programs"]');
+    if (smoothLink) {
+      smoothLink.addEventListener('click', function (event) {
+        const target = document.querySelector('#iw-v2-programs');
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        }
+      });
+    }
+
+    // 메인 페이지 계좌 복사 버튼 동작 연결
+    const homeCopyBtn = container.querySelector('[data-iw-copy]');
+    if (homeCopyBtn) {
+      homeCopyBtn.addEventListener('click', function () {
+        const account = homeCopyBtn.getAttribute('data-iw-copy');
+        function markCopied() {
+          homeCopyBtn.textContent = '복사 완료 ✓';
+          homeCopyBtn.classList.add('is-copied');
+          window.setTimeout(function () {
+            homeCopyBtn.textContent = '계좌번호 복사';
+            homeCopyBtn.classList.remove('is-copied');
+          }, 2400);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard
+            .writeText(account)
+            .then(markCopied)
+            .catch(function () {
+              fallbackCopy(account, markCopied);
+            });
+        } else {
+          fallbackCopy(account, markCopied);
+        }
+      });
+    }
+  }
+
   function initHomeStitchSections() {
     const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
     if (pathname !== '' && pathname !== '/index') {
       return;
     }
 
+    // 근본 해결(코드 위젯)로 #iw-home-v2가 이미 HTML에 존재하면 인터랙션만 즉시 연결
+    const existingNative = document.querySelector('#iw-home-v2');
+    if (existingNative) {
+      bindHomeV2Interactions(existingNative);
+      return;
+    }
+
     const legacyHero = document.querySelector('#s20261102fc82371caca53');
-    if (!legacyHero || document.querySelector('#iw-home-v2')) {
+    if (!legacyHero) {
       return;
     }
 
@@ -629,41 +684,7 @@
 
     legacyHero.insertAdjacentElement('beforebegin', container);
     document.body.classList.add('iw-home-v2-active');
-
-    // 부드러운 앵커 스크롤 (주요 사업 살펴보기 →)
-    const smoothLink = container.querySelector('a[href="#iw-v2-programs"]');
-    if (smoothLink) {
-      smoothLink.addEventListener('click', function (event) {
-        const target = document.querySelector('#iw-v2-programs');
-        if (target) {
-          event.preventDefault();
-          target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-        }
-      });
-    }
-
-    // 메인 페이지 계좌 복사 버튼 동작 연결
-    const homeCopyBtn = container.querySelector('[data-iw-copy]');
-    if (homeCopyBtn) {
-      homeCopyBtn.addEventListener('click', function () {
-        const account = homeCopyBtn.getAttribute('data-iw-copy');
-        function markCopied() {
-          homeCopyBtn.textContent = '복사 완료 ✓';
-          homeCopyBtn.classList.add('is-copied');
-          window.setTimeout(function () {
-            homeCopyBtn.textContent = '계좌번호 복사';
-            homeCopyBtn.classList.remove('is-copied');
-          }, 2400);
-        }
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(account).then(markCopied).catch(function () {
-            fallbackCopy(account, markCopied);
-          });
-        } else {
-          fallbackCopy(account, markCopied);
-        }
-      });
-    }
+    bindHomeV2Interactions(container);
   }
 
   function renderFestivalApplyPreparingPage() {

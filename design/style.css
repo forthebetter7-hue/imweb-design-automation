@@ -1288,6 +1288,17 @@ body.iw-home-v2-active #s20261102d143a50262b5a {
   display: none !important; /* [override] Stitch 2차 확정 메인 레이아웃으로 단일화 */
 }
 
+/* 코드 위젯으로 #iw-home-v2를 직접 삽입했을 때 아임웹 섹션 좌우 여백 제거 (풀폭 100%) */
+.section_wrap:has(#iw-home-v2[data-iw-native-widget='true']),
+.section_wrap:has(#iw-home-v2[data-iw-native-widget='true']) .inside,
+.section_wrap:has(#iw-home-v2[data-iw-native-widget='true']) .col-dz,
+.section_wrap:has(#iw-home-v2[data-iw-native-widget='true']) .widget {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
 #iw-home-v2,
 #iw-home-v2 * {
   box-sizing: border-box;
